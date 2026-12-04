@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bookdemics
+          POSTGRES_PASSWORD: bookdemics
+          POSTGRES_DB: bookdemics
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U bookdemics" --health-interval 5s --health-retries 10
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgres://bookdemics:bookdemics@localhost:5432/bookdemics
+      TEST_DATABASE_URL: postgres://bookdemics:bookdemics@localhost:5432/bookdemics_test
+      BETTER_AUTH_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+      DEMO_OTP: "000000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: psql "$DATABASE_URL" -c "CREATE DATABASE bookdemics_test OWNER bookdemics;"
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm db:migrate && pnpm db:seed
+      - run: pnpm --filter @bookdemics/web build
+      - run: pnpm --filter @bookdemics/web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-report, path: apps/web/test-results }

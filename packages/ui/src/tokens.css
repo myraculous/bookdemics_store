@@ -1,0 +1,48 @@
+/* Design tokens — DESIGN.md §2. Tailwind v4 theme variables. */
+@theme {
+  --color-ivory-50: #fbf8f1;
+  --color-ivory-100: #f4eee1;
+  --color-ink-900: #14181f;
+  --color-ink-700: #2e3440;
+  --color-ink-500: #5b6270;
+  --color-emerald-700: #0f6b4f;
+  --color-emerald-600: #13805f;
+  --color-emerald-50: #e7f3ee;
+  --color-amber-700: #8a5a00;
+  --color-amber-50: #fbf1dc;
+  --color-rose-700: #a1262e;
+  --color-rose-50: #fbe9ea;
+  --color-line: #e3dccb;
+
+  --font-serif: "Fraunces", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink-700);
+    background: var(--color-ivory-50);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    color: var(--color-ink-900);
+    font-family: var(--font-serif);
+    line-height: 1.2;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+  /* Visible focus everywhere (DESIGN §8) */
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-700);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 55%, rgb(15 107 79 / 0.08), transparent 70%),
+    linear-gradient(160deg, var(--color-ivory-50), #efe6d2);
+}

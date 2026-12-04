@@ -1,0 +1,40 @@
+# Local services for development. App processes run on the host with `pnpm dev`.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bookdemics
+      POSTGRES_PASSWORD: bookdemics
+      POSTGRES_DB: bookdemics
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookdemics"]
+      interval: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: bookdemics
+      MINIO_ROOT_PASSWORD: bookdemics-dev-secret
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+
+  minio-setup:
+    image: minio/mc:latest
+    depends_on: [minio]
+    entrypoint: >
+      /bin/sh -c "until mc alias set local http://minio:9000 bookdemics bookdemics-dev-secret; do sleep 1; done;
+      mc mb --ignore-existing local/bookdemics-private && mc anonymous set none local/bookdemics-private"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025", "1025:1025"]
+
+volumes:
+  pgdata:
+  miniodata:
