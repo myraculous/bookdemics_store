@@ -7,13 +7,13 @@ Status: Draft v0.1 (2026-12-04). Each scenario: **Role**, **Given** (starting st
 ### AC-01 Parent buys the correct edition by ISBN — `[e2e]`
 Links: PUB-001, PUB-003, PUB-004, PUB-007, PUB-009, PAY-001 · DF-01, DF-03
 - **Role:** Visitor (Parent persona Ngozi), mobile width.
-- **Given:** Title "New General Mathematics for JSS 1" has two editions: 4th ed. 2014 (ISBN 978-0-00-000001-9, 0 in stock) and 5th ed. 2023 (ISBN 978-0-00-000002-6, 12 in stock, ₦6,500). Delivery zone "Abuja Central" ₦2,000. Test payment enabled.
+- **Given:** Title "New Horizon Mathematics for JSS 1" has two editions: 4th ed. 2014 (ISBN 978-0-00-000001-9, 0 in stock) and 5th ed. 2023 (ISBN 978-0-00-000002-6, 12 in stock, ₦6,500). Delivery zone "Abuja Central" ₦2,000. Test payment enabled.
 - **When:** Search "978-0-00-000002-6" → lands on the 5th ed. page with "Matched ISBN" → views Other editions table showing 4th ed. as Unavailable → adds 1 to cart → checkout as guest (Abuja Central, Test payment) → completes test payment.
 - **Then:** Order confirmed page shows order number, 5th edition with ISBN, total ₦8,500; 5th ed. on-hand 12, reserved 1, available 11; events `EV-search_performed`(isbn), `EV-edition_viewed`, `EV-cart_item_added`, `EV-checkout_started`, `EV-order_confirmed` recorded once each.
 
 ### AC-02 Two shoppers race for the last copy — `[integration]` + `[e2e]`
 Links: ORD-001, ORD-002, ORD-003, BR-STOCK · DF-03
-- **Given:** SKU "Things Fall Apart, Pearson 2008 PB" on-hand 1, reserved 0.
+- **Given:** SKU "The Harmattan Bridge, Savannah Press 2019 PB" on-hand 1, reserved 0.
 - **When:** Shopper A and shopper B submit checkout concurrently (integration: 20 parallel submits).
 - **Then:** Exactly one allocation/reservation succeeds; the other receives "Sorry, the last copy was just taken" with options to remove or submit a sourcing enquiry; available never < 0; one ledger reservation row; no order in `confirmed` for the loser.
 
@@ -78,7 +78,7 @@ Links: RPT-001…003, GRW-001, GRW-004, event dictionary · DF-15
 
 | ID | Role | Given | When | Then | Links |
 |---|---|---|---|---|---|
-| SC-PUB-01 | Visitor | Catalogue seeded | Searches "new gen math", "Achebe", "JSS 2 biology", "9780000000026" (no hyphens), "mathmatics" (typo) | Relevant grouped results for each; typo returns maths titles; empty search shows suggestions | PUB-001, DF-01 |
+| SC-PUB-01 | Visitor | Catalogue seeded | Searches "new horizon math", "Adaeze Obi", "JSS 2 biology", "9780000000026" (no hyphens), "mathmatics" (typo) | Relevant grouped results for each; typo returns maths titles; empty search shows suggestions | PUB-001, DF-01 |
 | SC-PUB-02 | Visitor | — | Browses Secondary → JSS1 → Mathematics | Listing shows only tagged editions with stock badges; page has canonical URL and title | PUB-002, DF-02 |
 | SC-PUB-03 | Visitor | Edition unavailable | Submits sourcing enquiry (qty 3, needed by date) | Enquiry in staff queue; confirmation shows estimate "3–5 days" | PUB-011, SRC-004 |
 | SC-PUB-04 | Visitor | No provider credentials | Checks out with Manual bank transfer | Order `pending_payment` with reservation and bank details; finance records payment → `confirmed` | PAY-001, PAY-003 |

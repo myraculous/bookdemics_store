@@ -1,6 +1,6 @@
 import { closeDb, databaseUrl, getDb } from "@bookdemics/db";
 import { PgBoss } from "pg-boss";
-import { QUEUES, SCHEDULES, runOutboxPublish } from "./jobs";
+import { QUEUES, SCHEDULES, runExpireHolds, runOutboxPublish } from "./jobs";
 
 const db = getDb();
 const boss = new PgBoss({ connectionString: databaseUrl(), schema: "pgboss" });
@@ -13,6 +13,11 @@ for (const s of SCHEDULES) await boss.schedule(s.queue, s.cron, null, { tz: "Afr
 await boss.work(QUEUES.outboxPublish, async () => {
   const n = await runOutboxPublish(db);
   if (n > 0) console.log(`[worker] published ${n} outbox rows`);
+});
+
+await boss.work(QUEUES.expireHolds, async () => {
+  const n = await runExpireHolds(db);
+  if (n > 0) console.log(`[worker] expired ${n} unpaid orders`);
 });
 
 // Fast path: poll the outbox every 5 s so events appear without waiting for the cron minute.

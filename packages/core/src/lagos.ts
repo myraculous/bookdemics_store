@@ -68,3 +68,16 @@ export function formatBusinessDate(date: BusinessDate): string {
     .format(new Date(`${date}T00:00:00Z`))
     .replace(",", "");
 }
+
+/** "4 Dec 2026, 7:25 pm" in Lagos time, for timelines and receipts. */
+export function formatLagosDateTime(instant: Date): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: LAGOS_TZ,
+  }).format(instant);
+}

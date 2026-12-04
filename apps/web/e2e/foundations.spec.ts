@@ -6,7 +6,8 @@ const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD ?? "Demo!2345-admin";
 test("home renders search and bulk-order entry with visible focus", async ({ page }, info) => {
   await page.goto("/?utm_source=whatsapp&utm_medium=share");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("right edition");
-  await expect(page.getByRole("searchbox", { name: /search by title/i })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("searchbox", { name: /search by title/i })).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("searchbox", { name: /search by title/i })).toBeVisible();
   await expect(page.getByRole("link", { name: "Start a bulk order" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
