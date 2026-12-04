@@ -5,10 +5,12 @@
  */
 import { hashPassword } from "better-auth/crypto";
 import { createDb, databaseUrl } from "../src/client";
+import { seedDemoCatalogue } from "./demo-catalogue";
 import { account, settings, staffRole, STAFF_ROLES, user } from "../src/schema";
 
 const { db, close } = createDb(databaseUrl(), 1);
 
+const isProd = process.env.APP_ENV === "production";
 const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@bookdemics.example.test";
 const adminId = "seed-admin";
 
@@ -18,7 +20,6 @@ await db
   .onConflictDoNothing();
 // Non-production only: a known password so the demo admin can sign in (DEMO_STORY §1).
 // Production admins are created with SEED_ADMIN_PASSWORD and must enable TOTP on first sign-in.
-const isProd = process.env.APP_ENV === "production";
 const password = process.env.SEED_ADMIN_PASSWORD || (isProd ? undefined : "Demo!2345-admin");
 if (password) {
   await db
@@ -39,9 +40,19 @@ const defaults: Record<string, unknown> = {
   "credit.defaultDueBasis": "invoice_date",
   "tax.booksBasisPoints": 0,
   "invoicing.provider": "payvidence_manual",
+  "pod.enabled": true,
+  "payments.testEnabled": !isProd,
+  "payments.manualTransferEnabled": true,
+  "checkout.manualTransferHoldHours": 24,
 };
 for (const [key, value] of Object.entries(defaults)) {
   await db.insert(settings).values({ key, value: value as object, updatedBy: "seed" }).onConflictDoNothing();
+}
+
+const profile = process.env.SEED_PROFILE ?? (isProd ? "base" : "demo");
+if (profile === "demo") {
+  const r = await seedDemoCatalogue(db);
+  console.log(r.skipped ? "demo catalogue already present" : `seeded demo catalogue: ${r.editions} editions`);
 }
 
 await close();

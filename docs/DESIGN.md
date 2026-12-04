@@ -107,7 +107,7 @@ Left nav: **Queue** · Requests · Quotes · Orders · Fulfilment · Catalogue �
 
 | ID | Component | Notes |
 |---|---|---|
-| C-01 | EditionBadge | "3rd ed. · Paperback · Learn Africa · 2022 · ISBN 978…" compact and full variants |
+| C-01 | EditionBadge | "3rd ed. · Paperback · Savannah Press · 2022 · ISBN 978…" compact and full variants |
 | C-02 | StockBadge | In stock (emerald) / Low stock: N left (amber) / Available to source · 3–5 days (amber outline) / Unavailable (rose). Text always present. |
 | C-03 | PriceTag | ₦ with thousands separators, tabular numerals; strike-through for discounts |
 | C-04 | QuantityStepper | 44-px targets, keyboard ±, direct input, max hint |

@@ -21,7 +21,7 @@ Reset: `pnpm db:reset && pnpm db:seed --profile demo` (created in SL-0/SL-1). De
 
 Organisations: Greenfield Academy (active; credit approved 21 days, basis invoice date, limit ₦2,000,000; coupon GREENFIELD10; 2025/26 First term request R-0901 with 20 lines and a fulfilled order), Sunrise Montessori (active, no users), Crestview Schools (active).
 
-Catalogue highlights: "New General Mathematics for JSS 1" 4th ed. 2014 (ISBN 978-0-00-000001-9, stock 0) and 5th ed. 2023 (978-0-00-000002-6, stock 12, ₦6,500); "Things Fall Apart" Pearson 2008 PB (stock 1); 120 further editions across Primary 1–SS3 with stock 0/1/low/high; 10 titles without ISBN. Delivery zones: Abuja Central ₦2,000 (POD), Abuja Outer ₦3,500 (POD), Lagos Mainland ₦4,000 (POD), Lagos Island ₦4,500 (POD), Port Harcourt ₦4,500 (POD), Pickup (Abuja) ₦0, Other states (quote). Terms: 2025/26 First term (8 Sep–12 Dec 2025), 2025/26 Second term (12 Jan–2 Apr 2026). Fixtures: `fixtures/greenfield_jss1_booklist.xlsx`, `fixtures/sunrise_whatsapp.txt`, `fixtures/sunrise_note.ogg`.
+Catalogue highlights: "New Horizon Mathematics for JSS 1" 4th ed. 2014 (ISBN 978-0-00-000001-9, stock 0) and 5th ed. 2023 (978-0-00-000002-6, stock 12, ₦6,500); "The Harmattan Bridge" Savannah Press 2019 PB (stock 1); about 100 further synthetic editions across Primary 1–SS3 with stock 0/1/low/high; 10 titles without ISBN. Delivery zones: Abuja Central ₦2,000 (POD), Abuja Outer ₦3,500 (POD), Lagos Mainland ₦4,000 (POD), Lagos Island ₦4,500 (POD), Port Harcourt ₦4,500 (POD), Pickup (Abuja) ₦0, Other states (quote). Terms: 2025/26 First term (8 Sep–12 Dec 2025), 2025/26 Second term (12 Jan–2 Apr 2026). Fixtures: `fixtures/greenfield_jss1_booklist.xlsx`, `fixtures/sunrise_whatsapp.txt`, `fixtures/sunrise_note.ogg`.
 
 ## DS-1 A parent finds the correct edition and buys an in-stock book
 
@@ -39,7 +39,7 @@ Starting conditions: demo seed; signed out; mobile viewport 390 px.
 
 AARRR events to verify: EV-session_started (source whatsapp), EV-search_performed (isbn), EV-edition_viewed, EV-cart_item_added, EV-checkout_started, EV-order_confirmed (attribution whatsapp), EV-payment_verified, EV-order_fulfilled — each once.
 
-Variant DS-1b (AC-02): run `pnpm demo:race --sku things-fall-apart-2008 --buyers 2` and show one confirmed, one "last copy taken".
+Variant DS-1b (AC-02): run `pnpm demo:race --sku harmattan-bridge-2019 --buyers 2` and show one confirmed, one "last copy taken".
 
 ## DS-2 WhatsApp booklist → review → sourcing → quote → delivery → invoice
 
