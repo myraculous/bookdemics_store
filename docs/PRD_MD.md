@@ -26,7 +26,7 @@ Everything else in this PRD is R or D. Rationale: D-005.
 | INT-020 | Direct WhatsApp Business API intake (inbound messages create draft requests) | Meta WhatsApp Business account, verified number, BSP choice (Q-006) | Inbound text/doc/audio creates a draft request with the original attached; staff review required before school sees it; webhook idempotent on message ID. |
 | NTF-020 | WhatsApp outbound template notifications | Same as INT-020, approved templates | Transactional templates only for opted-in contacts; manual share path still available. |
 | INT-021 | Live automated transcription | Provider account (Q-007) | Transcript stored as a draft beside the audio; staff must confirm; manual field always available. |
-| INV-020 | Live invoicing-tool API integration | Verified API for the existing tool (Q-003) | Issuance only marked after API confirmation; retries idempotent on order ID; manual link still possible. |
+| INV-020 | Live Payvidence API integration | Verified Payvidence API (D-011) | Issuance only marked after API confirmation; retries idempotent on order ID; manual link still possible. |
 | PUB-030 | Customer reviews and ratings | Moderation policy | — |
 | PUB-031 | Public school booklist pages (opt-in by school) | School consent flow | School opts in per list; no prices negotiated with school shown. |
 | SRC-020 | Supplier purchase orders and supplier portal | Supplier process decision | — |
@@ -240,13 +240,13 @@ Columns: **ID** · requirement · **Tier** · **Slice** · **Scenarios**. Design
 | ID | Rule |
 |---|---|
 | BR-STOCK | `available = on_hand − reserved ≥ 0` at all times per SKU. Allocation takes a row lock on the stock record; if available < requested, allocation fails for that line. |
-| BR-POD | POD shown only if: method enabled; delivery zone is POD-eligible; order total ≤ POD cap (default ₦150,000, A-004); all lines in stock (no sourcing); buyer phone verified by OTP *or* buyer is a verified school member with POD eligibility; buyer has no unpaid failed POD in the last 90 days. |
+| BR-POD | POD shown only if: method enabled; delivery zone is POD-eligible (zones in Lagos, Abuja and Port Harcourt, D-013); order total ≤ POD cap (default ₦150,000, A-004); all lines in stock (no sourcing); buyer phone verified by OTP *or* buyer is a verified school member with POD eligibility; buyer has no unpaid failed POD in the last 90 days. |
 | BR-CPN | Coupon redemption reserves one use inside the order transaction (unique per order); usage counts never exceed limits under concurrency. |
 | BR-QTE-OVERLAP | For each request line, Σ quantity on lines of quotes in state `accepted` ≤ requested quantity. A new quote version can only include quantities not already covered by an accepted quote. |
 | BR-QTE-ACCEPT | Only the latest `sent` version of a quote, not expired, accepted by an approver of the owning organisation. Acceptance is idempotent on (quote_id) — the second request returns the existing order. |
 | BR-DUE | Due date = basis date (per org/order snapshot; default external invoice date) + term days; displayed in Africa/Lagos; overdue from 00:00 Lagos the day after the due date. |
 | BR-BAL | Balance = invoiced total (or order total until invoiced) − Σ allocated payment amounts + Σ reversals. Never stored as a mutable number without a recomputation check (DATA_MODEL INV-RULE-07). |
-| BR-TAX | Tax lines configurable; default 0% VAT on books (A-005, Q-004). |
+| BR-TAX | Tax lines configurable per category; books and workbooks 0% VAT (D-012). |
 | BR-PRICE | Public price per edition. Organisation price lists or discounts override for portal quotes. Coupons apply to the public store. Quotes snapshot whatever price was applied. |
 | BR-SRC-EST | Default expected availability = today + configured sourcing days (default 5 business days upper bound shown as "3–5 days"). |
 | BR-INVITE | An invitation binds the accepting user to the inviting organisation with the role in the invite; the request link checks membership on every view. |

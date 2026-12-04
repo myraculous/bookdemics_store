@@ -89,11 +89,13 @@ Status values: Proposed · Accepted · Superseded. Review: `/plan-eng-review` eq
 
 **Operational effect.** Finance continues to issue invoices and receipts in the existing tool. Reconciliation export compares platform order totals with linked invoices (INV-006).
 
-**Revisit when** Q-003 identifies an API (INV-020).
+Invoicing tool is Payvidence (D-011); the export template ships with a Payvidence-oriented column layout that finance can adjust.
+
+**Revisit when** a Payvidence API or import format is confirmed (INV-020).
 
 ## ADR-009 Payments and reconciliation — Accepted
 
-**Decision.** `PaymentProvider` interface (`initialize`, `verify`, `parseWebhook`). Implementations: `paystack` (first live adapter, A-003), `test` (non-production only, visibly labelled), `manual_transfer`. Online payments: confirm only after server-side `verify` matching amount, currency NGN and reference; webhooks verified by HMAC signature, stored in `webhook_event` unique on `(provider, event_id)`, processed idempotently. Manual payments recorded by finance with evidence; reversals are new negative entries. Balances derived from `payment_allocation` sums; nightly reconciliation job compares derived balance with cached `balance_kobo` and alerts on mismatch.
+**Decision.** `PaymentProvider` interface (`initialize`, `verify`, `parseWebhook`). Implementations: `paystack` (live adapter, confirmed D-010), `test` (non-production only, visibly labelled), `manual_transfer`. Online payments: confirm only after server-side `verify` matching amount, currency NGN and reference; webhooks verified by HMAC signature, stored in `webhook_event` unique on `(provider, event_id)`, processed idempotently. Manual payments recorded by finance with evidence; reversals are new negative entries. Balances derived from `payment_allocation` sums; nightly reconciliation job compares derived balance with cached `balance_kobo` and alerts on mismatch.
 
 **Operational effect.** Live provider needs secret key + webhook URL configuration. Refunds are recorded as reversals (A-014).
 
