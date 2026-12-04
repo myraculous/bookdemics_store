@@ -10,7 +10,7 @@ Status: Draft v0.1 (2026-12-04). Requirements: [PRD_MD.md](PRD_MD.md) · Event d
 | Every AC-* scenario links to requirements and a design flow | ✅ |
 | ADR covers stack, permissions, storage, imports, search, inventory, quotes, invoicing, payments, analytics | ✅ ADR-001…013 |
 | DATA_MODEL invariants cover duplicate orders, duplicate import lines, oversell, balances | ✅ INV-RULE-01…14 |
-| Product owner review of open questions Q-001…Q-009 | ✅ Q-002, Q-004, Q-006 answered; Q-001, Q-003, Q-005 partly answered; Q-007…Q-009 on defaults (D-009…D-015) |
+| Product owner review of open questions Q-001…Q-009 | ✅ Q-002, Q-004, Q-006 answered; Q-001, Q-003, Q-005 partly answered; Q-007…Q-009 answered (D-009…D-015) |
 | gstack review skills run | ⏳ Not installed in planning environment (D-001); run `/plan-ceo-review`, `/plan-design-review`, `/plan-eng-review` when available |
 
 Build may start with SL-0 and SL-1 once the product owner has seen these docs.

@@ -20,7 +20,7 @@ Dated record of decisions (`D-`), assumptions (`A-`), open questions (`Q-`) and 
 | D-012 | 2026-12-04 | VAT on books: **0%** (Q-004). Tax lines remain configurable per category for any non-book items. | Product owner answer. | BR-TAX |
 | D-013 | 2026-12-04 | Pay on delivery is offered in **Lagos, Abuja and Port Harcourt** (Q-005). This also means delivery covers those three cities, not just Abuja. Other BR-POD conditions (₦150,000 cap, in-stock only, verified phone) remain defaults until confirmed. | Product owner answer. | BR-POD, PUB-010, A-002, A-004 |
 | D-014 | 2026-12-04 | WhatsApp: the business uses **WhatsApp Business** (Q-006). Interpreted as the WhatsApp Business app, not the Cloud API, so intake and notifications use the manual copy/open-WhatsApp path; INT-020/NTF-020 stay deferred. | Product owner answer; coordinator interpretation, confirm if API access exists. | INT-003, NTF-002, INT-020 |
-| D-015 | 2026-12-04 | Q-007 (transcription), Q-008 (returns) and Q-009 (staff roster) unanswered: proceed on defaults A-014 (returns), manual transcription only, and demo staff roles until named. | Keep build moving on reversible defaults. | INT-006, ORD-005, seeds |
+| D-015 | 2026-12-04 | Q-007: **accepted default** — staff type voice-note transcripts; no transcription provider. Q-008: **accepted default** A-014 (wrong-edition/damaged returns within 7 days; refunds outside the platform, recorded as reversals). Q-009: **one admin user** holding all Staff Console roles for now; role separation stays in the product for later staff. | Product owner answers. | INT-006, ORD-005, STF-002, seeds |
 
 ## Assumptions (revisit when confirmed)
 
@@ -39,7 +39,7 @@ Dated record of decisions (`D-`), assumptions (`A-`), open questions (`Q-`) and 
 | A-011 | 2026-12-04 | Cover images: only licensed publisher assets or neutral generated placeholders (title/author typographic covers). | Licensing confirmed. | Catalogue |
 | A-012 | 2026-12-04 | Organisation-specific prices on quotes are set by staff per quote (line price override) plus optional org-level percentage discount; no full per-org price lists at Release 1. | Sales feedback. | Sales |
 | A-013 | 2026-12-04 | Split-shipment extra delivery fee is set by staff per quote (default ₦0 within Abuja). | Ops confirm. | Ops |
-| A-014 | 2026-12-04 | Returns accepted for wrong-edition and damaged items within 7 days; refunds handled outside the platform and recorded as payment reversals. | Q-008 answered. | Ops |
+| A-014 | 2026-12-04 | ✅ Confirmed by D-015. Returns accepted for wrong-edition and damaged items within 7 days; refunds handled outside the platform and recorded as payment reversals. | Q-008 answered. | Ops |
 
 ## Open questions (need product-owner input)
 
@@ -51,9 +51,9 @@ Dated record of decisions (`D-`), assumptions (`A-`), open questions (`Q-`) and 
 | Q-004 | 2026-12-04 | **Answered: 0% (D-012).** VAT treatment of books, workbooks and any non-book items. | Commercial rule affecting totals. | A-005 (0% on books). |
 | Q-005 | 2026-12-04 | **Partly answered: Lagos, Abuja, Port Harcourt (D-013). Cap and conditions unconfirmed.** Confirm POD eligibility rules and cap. | Commercial risk. | A-004. |
 | Q-006 | 2026-12-04 | **Answered: WhatsApp Business, assumed app not API (D-014).** WhatsApp Business API: existing number/BSP? | INT-020/NTF-020. | Manual sharing path. |
-| Q-007 | 2026-12-04 | **Unanswered; default used (D-015).** Transcription provider preference (and whether audio may leave Nigeria for processing). | INT-021; data protection (NDPA). | Manual transcription only. |
-| Q-008 | 2026-12-04 | **Unanswered; default used (D-015).** Return and refund policy. | ORD-005, payments. | A-014. |
-| Q-009 | 2026-12-04 | **Unanswered; default used (D-015).** Who are the staff users and which roles do they hold? | Seed/admin setup. | Demo roles in DEMO_STORY. |
+| Q-007 | 2026-12-04 | **Answered: staff type transcripts (D-015).** Transcription provider preference (and whether audio may leave Nigeria for processing). | INT-021; data protection (NDPA). | Manual transcription only. |
+| Q-008 | 2026-12-04 | **Answered: default A-014 accepted (D-015).** Return and refund policy. | ORD-005, payments. | A-014. |
+| Q-009 | 2026-12-04 | **Answered: one admin for now (D-015).** Who are the staff users and which roles do they hold? | Seed/admin setup. | Demo roles in DEMO_STORY. |
 
 ## Scope changes
 
