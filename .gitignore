@@ -10,3 +10,5 @@ test-results/
 .turbo/
 *.tsbuildinfo
 apps/web/e2e/.auth/
+.data/
+apps/web/.data/

@@ -22,6 +22,20 @@
       "when": 1796417140996,
       "tag": "0002_search_and_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796422855490,
+      "tag": "0003_schools_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796422856038,
+      "tag": "0004_request_guards",
+      "breakpoints": true
     }
   ]
 }

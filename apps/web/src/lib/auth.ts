@@ -39,7 +39,7 @@ function createAuth() {
       enabled: true,
       window: 60,
       max: 60,
-      customRules: { "/sign-in/email": { window: 60, max: 10 }, "/email-otp/send-verification-otp": { window: 60, max: 5 } },
+      customRules: { "/sign-in/email": { window: 60, max: 10 }, "/email-otp/send-verification-otp": { window: 60, max: 5 }, "/phone-number/send-otp": { window: 60, max: 5 }, "/phone-number/verify": { window: 60, max: 10 } },
     },
     plugins: [
       emailOTP({

@@ -19,6 +19,8 @@ Reset: `pnpm db:reset && pnpm db:seed --profile demo` (created in SL-0/SL-1). De
 | Halima Sule | Staff: finance | halima@bookdemics.example.test | — |
 | Admin | Staff: admin | admin@bookdemics.example.test | — |
 
+**Seeded so far (SL-2):** admin `admin@bookdemics.example.test`; Amaka Danjuma signs in by phone code at `/sign-in/phone` with **0803 000 0301** (Greenfield Academy buyer, approver and school admin); Sunrise Montessori is active with no users (Mrs. Bello joins through an invitation). Outside production the code is printed in the web server log. Other personas arrive with the slices that need them.
+
 Organisations: Greenfield Academy (active; credit approved 21 days, basis invoice date, limit ₦2,000,000; coupon GREENFIELD10; 2025/26 First term request R-0901 with 20 lines and a fulfilled order), Sunrise Montessori (active, no users), Crestview Schools (active).
 
 Catalogue highlights: "New Horizon Mathematics for JSS 1" 4th ed. 2014 (ISBN 978-0-00-000001-9, stock 0) and 5th ed. 2023 (978-0-00-000002-6, stock 12, ₦6,500); "The Harmattan Bridge" Savannah Press 2019 PB (stock 1); about 100 further synthetic editions across Primary 1–SS3 with stock 0/1/low/high; 10 titles without ISBN. Delivery zones: Abuja Central ₦2,000 (POD), Abuja Outer ₦3,500 (POD), Lagos Mainland ₦4,000 (POD), Lagos Island ₦4,500 (POD), Port Harcourt ₦4,500 (POD), Pickup (Abuja) ₦0, Other states (quote). Terms: 2025/26 First term (8 Sep–12 Dec 2025), 2025/26 Second term (12 Jan–2 Apr 2026). Fixtures: `fixtures/greenfield_jss1_booklist.xlsx`, `fixtures/sunrise_whatsapp.txt`, `fixtures/sunrise_note.ogg`.

@@ -42,6 +42,12 @@ Sign in to the Staff Console at `/staff` with `admin@bookdemics.example.test` / 
 - `DEMO_OTP` — must be unset (the app refuses to start otherwise).
 - `SEED_ADMIN_PASSWORD` — required for the first admin; enable TOTP after first sign-in.
 - `S3_*` — private bucket; no public access.
+- `STORAGE_LOCAL_DIR` (optional, non-production only) — when `S3_ACCESS_KEY_ID`/`S3_SECRET_ACCESS_KEY` are empty, uploads are stored here (default `apps/web/.data/storage`, gitignored). Useful without Docker/MinIO.
+
+## Fixtures and browser tests
+
+- `pnpm --filter @bookdemics/db fixtures` regenerates `fixtures/greenfield_jss1_booklist.xlsx`, `fixtures/sunrise_whatsapp.txt` and `fixtures/sunrise_note.ogg` (needs `ffmpeg` for the audio).
+- `pnpm test:e2e` signs the admin and Amaka in once (saved under `apps/web/e2e/.auth/`, gitignored) because sign-in and phone codes are rate-limited (10 and 5 a minute). Phone codes are read from the `verification` table.
 
 ## Providers
 
