@@ -1,0 +1,20 @@
+{
+  "name": "@bookdemics/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+    "start": "tsx --env-file-if-exists=.env src/index.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bookdemics/core": "workspace:*",
+    "@bookdemics/db": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "pg-boss": "^12.0.0"
+  },
+  "devDependencies": { "tsx": "^4.23.15", "typescript": "^5.9.3" }
+}
