@@ -4,10 +4,12 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/staff", label: "Queue" },
+  { href: "/staff/requests", label: "Requests" },
   { href: "/staff/orders", label: "Orders" },
   { href: "/staff/stock", label: "Stock" },
   { href: "/staff/catalogue/import", label: "Catalogue import" },
   { href: "/staff/enquiries", label: "Enquiries" },
+  { href: "/staff/schools", label: "Schools" },
   { href: "/staff/settings/zones", label: "Delivery zones" },
 ];
 

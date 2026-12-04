@@ -13,7 +13,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         Bookdemics
       </Link>
       <h1 className="mt-8 text-3xl">Sign in</h1>
-      <p className="mt-2 text-ink-500">Staff sign in with email and password. Customer and school sign-in by one-time code arrives with the store.</p>
+      <p className="mt-2 text-ink-500">Staff sign in with email and password. Schools and parents: <Link href={`/sign-in/phone?next=${encodeURIComponent(safeNext)}`} className="text-emerald-700 underline">sign in with your phone</Link>.</p>
       <SignInForm next={safeNext} />
     </main>
   );

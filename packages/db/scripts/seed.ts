@@ -1,11 +1,12 @@
 /**
- * Seed data. SL-0 seeds the admin user and default settings only.
- * Catalogue, schools and payment histories arrive with SL-1…SL-4 (DEMO_STORY.md §1).
+ * Seed data: admin user and default settings; demo profile adds the synthetic catalogue (SL-1)
+ * and schools, contacts and terms (SL-2). Payment histories arrive with SL-4 (DEMO_STORY.md §1).
  * All demo data is synthetic.
  */
 import { hashPassword } from "better-auth/crypto";
 import { createDb, databaseUrl } from "../src/client";
 import { seedDemoCatalogue } from "./demo-catalogue";
+import { seedDemoSchools } from "./demo-schools";
 import { account, settings, staffRole, STAFF_ROLES, user } from "../src/schema";
 
 const { db, close } = createDb(databaseUrl(), 1);
@@ -53,6 +54,8 @@ const profile = process.env.SEED_PROFILE ?? (isProd ? "base" : "demo");
 if (profile === "demo") {
   const r = await seedDemoCatalogue(db);
   console.log(r.skipped ? "demo catalogue already present" : `seeded demo catalogue: ${r.editions} editions`);
+  const s = await seedDemoSchools(db);
+  console.log(s.skipped ? "demo schools already present" : "seeded demo schools: Greenfield Academy (Amaka), Sunrise Montessori");
 }
 
 await close();

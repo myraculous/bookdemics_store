@@ -6,3 +6,8 @@ export * from "./orders";
 export * from "./settings";
 export * from "./refs";
 export * from "./catalogue-import";
+export * from "./schools";
+export * from "./matcher";
+export * from "./requests";
+export * from "./invitations";
+export * from "./request-import";

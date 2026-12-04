@@ -1,9 +1,9 @@
 /**
  * Permission check for private attachments (SEC-002, SEC-003).
- * SL-0: staff may read any attachment; the uploader may read their own.
- * SL-2 adds organisation membership checks for school-owned files.
+ * Staff may read any attachment; the uploader may read their own; active members of the
+ * owning school may read the school's files (SL-2). Anything else is a 404.
  */
-import { getDb, schema } from "@bookdemics/db";
+import { getDb, schema, schoolMemberships } from "@bookdemics/db";
 import { eq } from "drizzle-orm";
 import { staffRolesFor } from "./authz";
 
@@ -14,5 +14,9 @@ export async function canReadAttachment(userId: string | null, attachmentId: str
   if (row.uploadedBy === userId) return row;
   const roles = await staffRolesFor(userId);
   if (roles.length > 0) return row;
+  if (row.organisationId) {
+    const orgs = await schoolMemberships(getDb(), userId);
+    if (orgs.some((o) => o.organisationId === row.organisationId)) return row;
+  }
   return null;
 }

@@ -9,6 +9,9 @@ export const importBatch = pgTable(
     targetType: text("target_type", { enum: ["catalogue", "request"] }).notNull(),
     targetId: text("target_id").notNull(),
     attachmentId: uuid("attachment_id"),
+    sheet: text("sheet"),
+    headerRow: integer("header_row"),
+    mapping: jsonb("mapping"),
     fileSha256: text("file_sha256").notNull(),
     mappingHash: text("mapping_hash").notNull(),
     filename: text("filename").notNull(),
@@ -39,6 +42,9 @@ export const importRow = pgTable(
     errors: text("errors").array().notNull().default(sql`'{}'::text[]`),
     warnings: text("warnings").array().notNull().default(sql`'{}'::text[]`),
     result: text("result"),
+    /** Request imports: keep | skip (resolution of flags by the buyer). */
+    resolution: text("resolution", { enum: ["keep", "skip"] }).notNull().default("keep"),
+    committedLineId: uuid("committed_line_id"),
   },
   (t) => [uniqueIndex("import_row_batch_row_uq").on(t.batchId, t.rowNumber), index("import_row_batch_idx").on(t.batchId)],
 );

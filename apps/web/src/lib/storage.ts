@@ -4,7 +4,37 @@
  */
 import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { env } from "./env";
+
+/** Local-disk driver for development and tests when S3 isn't configured (never in production). */
+export function usingLocalStorage(): boolean {
+  const e = env();
+  return !(e.S3_ACCESS_KEY_ID && e.S3_SECRET_ACCESS_KEY) && e.APP_ENV !== "production";
+}
+function localPath(key: string) {
+  if (!/^[a-z]+\/[0-9a-f-]{36}$/.test(key)) throw new Error("Invalid storage key");
+  const root = env().STORAGE_LOCAL_DIR ?? path.join(process.cwd(), ".data", "storage");
+  return path.join(root, key);
+}
+
+/** Server-side upload (used by server actions after the content checks). */
+export async function putObject(key: string, bytes: Uint8Array, contentType: string) {
+  if (usingLocalStorage()) {
+    const p = localPath(key);
+    await mkdir(path.dirname(p), { recursive: true });
+    await writeFile(p, bytes);
+    return;
+  }
+  await s3().send(new PutObjectCommand({ Bucket: env().S3_BUCKET, Key: key, Body: bytes, ContentType: contentType }));
+}
+
+export async function getObject(key: string): Promise<Uint8Array> {
+  if (usingLocalStorage()) return new Uint8Array(await readFile(localPath(key)));
+  const res = await s3().send(new GetObjectCommand({ Bucket: env().S3_BUCKET, Key: key }));
+  return (await res.Body?.transformToByteArray()) ?? new Uint8Array();
+}
 
 let client: S3Client | undefined;
 function s3(): S3Client {

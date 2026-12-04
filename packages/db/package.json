@@ -15,17 +15,20 @@
     "seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
     "reset": "tsx --env-file-if-exists=.env scripts/reset.ts && tsx --env-file-if-exists=.env scripts/migrate.ts && tsx --env-file-if-exists=.env scripts/seed.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "fixtures": "tsx scripts/make-fixtures.ts"
   },
   "dependencies": {
     "@bookdemics/core": "workspace:*",
     "drizzle-orm": "^0.45.4",
+    "exceljs": "^4.4.0",
+    "mammoth": "^1.13.0",
     "postgres": "^3.4.7"
   },
   "devDependencies": {
+    "better-auth": "^1.7.29",
     "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3",
-    "better-auth": "^1.7.29"
+    "typescript": "^5.9.3"
   }
 }

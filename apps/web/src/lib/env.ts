@@ -12,6 +12,8 @@ const schema = z.object({
   S3_ACCESS_KEY_ID: z.string().optional(),
   S3_SECRET_ACCESS_KEY: z.string().optional(),
   S3_FORCE_PATH_STYLE: z.enum(["true", "false"]).default("false"),
+  /** Development fallback when no S3 bucket is configured: private files on local disk. Never used in production. */
+  STORAGE_LOCAL_DIR: z.string().optional(),
   DEMO_OTP: z.string().regex(/^\d{6}$/).optional(),
 });
 

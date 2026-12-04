@@ -14,7 +14,12 @@ export default async function StaffHome() {
   const db = getDb();
   const o = schema.order;
   const n = async (q: Promise<Array<{ n: number }>>) => Number((await q)[0]?.n ?? 0);
-  const [toDispatch, partly, waiting, review, enquiries, lowStock] = await Promise.all([
+  const r = schema.request;
+  const [newRequests, clarifications, awaitingSchool, pendingSchools, toDispatch, partly, waiting, review, enquiries, lowStock] = await Promise.all([
+    n(db.select({ n: count() }).from(r).where(eq(r.status, "submitted"))),
+    n(db.select({ n: count() }).from(r).where(eq(r.status, "needs_clarification"))),
+    n(db.select({ n: count() }).from(r).where(eq(r.status, "awaiting_school_confirmation"))),
+    n(db.select({ n: count() }).from(schema.organisation).where(eq(schema.organisation.status, "pending"))),
     n(db.select({ n: count() }).from(o).where(inArray(o.status, ["confirmed", "preparing"]))),
     n(db.select({ n: count() }).from(o).where(eq(o.status, "partially_dispatched"))),
     n(db.select({ n: count() }).from(o).where(eq(o.status, "pending_payment"))),
@@ -29,6 +34,10 @@ export default async function StaffHome() {
     ),
   ]);
   const tiles = [
+    { label: "New requests", n: newRequests, href: "/staff/requests?tab=new", hint: "Booklists sent from the School Portal" },
+    { label: "Clarifications", n: clarifications, href: "/staff/requests?tab=clarifications", hint: "Waiting on a school's answer" },
+    { label: "Awaiting school", n: awaitingSchool, href: "/staff/requests?tab=awaiting_school", hint: "Lists shared for the school to confirm" },
+    { label: "Schools to approve", n: pendingSchools, href: "/staff/schools", hint: "Registered online, not yet approved" },
     { label: "To dispatch", n: toDispatch, href: "/staff/orders?status=to_dispatch", hint: "Confirmed or being prepared" },
     { label: "Partly sent", n: partly, href: "/staff/orders?status=partially_dispatched", hint: "Remaining copies to send" },
     { label: "Payment review", n: review, href: "/staff/orders?status=payment_review", hint: "Amount mismatch or late payment" },
@@ -57,7 +66,7 @@ export default async function StaffHome() {
           </li>
         ))}
       </ul>
-      <p className="mt-8 text-sm text-ink-500">School requests, quotes and invoice handoffs join this queue in the next slices.</p>
+      <p className="mt-8 text-sm text-ink-500">Quotes and invoice handoffs join this queue in the next slices.</p>
     </>
   );
 }

@@ -1,5 +1,6 @@
-/** S-PUB-13 bulk-order landing (PUB-012). The School Portal itself arrives in SL-2. */
+/** S-PUB-13 bulk-order landing (PUB-012): register, sign in, or send the list on WhatsApp. */
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Track } from "@/components/track";
 
 export const metadata: Metadata = {
@@ -17,6 +18,10 @@ export default function SchoolsPage() {
           <p className="mx-auto mt-4 max-w-xl text-lg text-ink-500">
             Send us your list in any format. We confirm editions, source what&apos;s missing in 3–5 days, and send a clear quote you can approve.
           </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/school/register" className="inline-flex min-h-12 items-center rounded-md bg-emerald-700 px-6 font-medium text-white hover:bg-emerald-600">Register your school</Link>
+            <Link href="/sign-in/phone?next=/school" className="inline-flex min-h-12 items-center rounded-md border border-line bg-white px-6 font-medium">Sign in</Link>
+          </div>
         </div>
       </section>
       <section className="mx-auto grid max-w-5xl gap-6 px-4 py-12 md:grid-cols-3">
@@ -32,7 +37,7 @@ export default function SchoolsPage() {
         ))}
       </section>
       <section className="mx-auto max-w-3xl px-4 text-center">
-        <p className="text-ink-700">The online School Portal is opening soon. Until then, send your list to our team on WhatsApp and we&apos;ll set up your school.</p>
+        <p className="text-ink-700">Prefer WhatsApp? Send your list, photos or voice notes to our team and we&apos;ll enter it for you, then send you a link to check it.</p>
       </section>
     </main>
   );
