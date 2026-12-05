@@ -22,7 +22,7 @@ import {
   orderStatusHistory,
   payment,
   paymentAllocation,
-  phoneVerification,
+  contactVerification,
   shipment,
   shipmentLine,
   type OrderStatus,
@@ -125,6 +125,8 @@ export async function paymentOptions(
     totalKobo: bigint;
     allLinesInStock: boolean;
     phone: string | null;
+    /** Email the buyer confirmed with a code (pay on delivery). */
+    email: string | null;
     anonymousId: string;
     paystackConfigured: boolean;
     allowTestPayments: boolean;
@@ -138,7 +140,7 @@ export async function paymentOptions(
   ]);
   const capKobo = BigInt(capStr);
   const zone = facts.zoneId ? (await db.select().from(deliveryZone).where(eq(deliveryZone.id, facts.zoneId)))[0] : undefined;
-  const phoneVerified = facts.phone ? await isPhoneVerified(db, facts.anonymousId, facts.phone) : false;
+  const contactVerified = facts.email ? await isContactVerified(db, facts.anonymousId, facts.email) : false;
   const recentFailedPod = facts.phone
     ? (
         await db
@@ -161,7 +163,7 @@ export async function paymentOptions(
     totalKobo: facts.totalKobo,
     capKobo,
     allLinesInStock: facts.allLinesInStock,
-    phoneVerified,
+    contactVerified,
     recentFailedPod,
   });
   const methods: Array<{ id: PaymentMethod; label: string; available: boolean; note?: string; reason?: PodIneligibleReason }> = [];
@@ -176,7 +178,7 @@ export async function paymentOptions(
     reason: pod.eligible ? undefined : pod.reason,
     note: pod.eligible ? "Pay the rider by transfer, POS or cash." : POD_REASON_TEXT[pod.reason](formatNaira(capKobo)),
   });
-  return { methods, phoneVerified, zone };
+  return { methods, contactVerified, zone };
 }
 
 export async function placeOrder(db: Db, input: CheckoutInput): Promise<CheckoutResult> {
@@ -204,6 +206,7 @@ export async function placeOrder(db: Db, input: CheckoutInput): Promise<Checkout
       totalKobo: totals.totalKobo,
       allLinesInStock: true,
       phone: input.contact.phone,
+      email: input.contact.email ?? null,
       anonymousId: input.anonymousId,
       paystackConfigured: input.paystackConfigured,
       allowTestPayments: input.allowTestPayments,
@@ -274,41 +277,45 @@ export async function placeOrder(db: Db, input: CheckoutInput): Promise<Checkout
   return result;
 }
 
-// ───────────────────────────── Phone verification (BR-POD) ─────────────────────────────
+// ───────────────────────────── Contact verification (BR-POD, D-019) ─────────────────────────────
+// Pay on delivery needs a confirmed contact. Codes go by email (cheaper than SMS); `contact` is the lower-cased address.
 
 import { createHash, randomInt } from "node:crypto";
-const hashCode = (phone: string, code: string) => createHash("sha256").update(`${phone}:${code}`).digest("hex");
+const hashCode = (contact: string, code: string) => createHash("sha256").update(`${contact}:${code}`).digest("hex");
+const contactKey = (contact: string) => contact.trim().toLowerCase();
 
-export async function startPhoneVerification(db: Db, anonymousId: string, phone: string, fixedCode?: string) {
+export async function startContactVerification(db: Db, anonymousId: string, contactInput: string, fixedCode?: string) {
+  const contact = contactKey(contactInput);
   const code = fixedCode ?? String(randomInt(0, 1_000_000)).padStart(6, "0");
-  await db.insert(phoneVerification).values({ anonymousId, phone, codeHash: hashCode(phone, code), expiresAt: new Date(Date.now() + 10 * 60_000) });
-  return code; // caller delivers it (SMS provider in SL-4; logged in non-production)
+  await db.insert(contactVerification).values({ anonymousId, contact, codeHash: hashCode(contact, code), expiresAt: new Date(Date.now() + 10 * 60_000) });
+  return code; // caller emails it
 }
 
-export async function confirmPhoneVerification(db: Db, anonymousId: string, phone: string, code: string): Promise<boolean> {
+export async function confirmContactVerification(db: Db, anonymousId: string, contactInput: string, code: string): Promise<boolean> {
+  const contact = contactKey(contactInput);
   return db.transaction(async (tx) => {
     const [row] = await tx
       .select()
-      .from(phoneVerification)
-      .where(and(eq(phoneVerification.anonymousId, anonymousId), eq(phoneVerification.phone, phone), gt(phoneVerification.expiresAt, new Date())))
-      .orderBy(sql`${phoneVerification.createdAt} desc`)
+      .from(contactVerification)
+      .where(and(eq(contactVerification.anonymousId, anonymousId), eq(contactVerification.contact, contact), gt(contactVerification.expiresAt, new Date())))
+      .orderBy(sql`${contactVerification.createdAt} desc`)
       .limit(1)
       .for("update");
     if (!row || row.attempts >= 5) return false;
-    if (row.codeHash !== hashCode(phone, code)) {
-      await tx.update(phoneVerification).set({ attempts: row.attempts + 1 }).where(eq(phoneVerification.id, row.id));
+    if (row.codeHash !== hashCode(contact, code)) {
+      await tx.update(contactVerification).set({ attempts: row.attempts + 1 }).where(eq(contactVerification.id, row.id));
       return false;
     }
-    await tx.update(phoneVerification).set({ verifiedAt: new Date() }).where(eq(phoneVerification.id, row.id));
+    await tx.update(contactVerification).set({ verifiedAt: new Date() }).where(eq(contactVerification.id, row.id));
     return true;
   });
 }
 
-export async function isPhoneVerified(db: Db | Tx, anonymousId: string, phone: string): Promise<boolean> {
+export async function isContactVerified(db: Db | Tx, anonymousId: string, contactInput: string): Promise<boolean> {
   const rows = await db
-    .select({ id: phoneVerification.id })
-    .from(phoneVerification)
-    .where(and(eq(phoneVerification.anonymousId, anonymousId), eq(phoneVerification.phone, phone), sql`${phoneVerification.verifiedAt} > now() - interval '24 hours'`))
+    .select({ id: contactVerification.id })
+    .from(contactVerification)
+    .where(and(eq(contactVerification.anonymousId, anonymousId), eq(contactVerification.contact, contactKey(contactInput)), sql`${contactVerification.verifiedAt} > now() - interval '24 hours'`))
     .limit(1);
   return rows.length > 0;
 }

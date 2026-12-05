@@ -14,7 +14,9 @@ export function InviteForm({ requestId }: { requestId: string }) {
       <form action={run} className="space-y-2">
         <input type="hidden" name="requestId" value={requestId} />
         <label className="block text-sm font-medium">Contact name<input name="contactName" placeholder="Mrs. Bello" className={input} /></label>
-        <label className="block text-sm font-medium">Phone<input name="phone" type="tel" placeholder="0803 000 0000" className={input} /></label>
+        <label className="block text-sm font-medium">Email<input name="email" type="email" placeholder="name@school.com" className={input} /></label>
+        <p className="text-xs text-ink-500">They sign in with a code sent to this email.</p>
+        <label className="block text-sm font-medium">WhatsApp number (optional)<input name="phone" type="tel" placeholder="0803 000 0000" className={input} /></label>
         <fieldset className="text-sm">
           <legend className="font-medium">Role</legend>
           <div className="flex flex-wrap gap-3">

@@ -36,7 +36,7 @@ export type PodIneligibleReason =
   | "zone_not_eligible"
   | "over_cap"
   | "needs_sourcing"
-  | "phone_not_verified"
+  | "contact_not_verified"
   | "recent_failed_pod";
 
 export interface PodFacts {
@@ -45,7 +45,8 @@ export interface PodFacts {
   totalKobo: Kobo;
   capKobo: Kobo;
   allLinesInStock: boolean;
-  phoneVerified: boolean;
+  /** The buyer confirmed a one-time code sent to their email (D-019; was phone/SMS). */
+  contactVerified: boolean;
   /** Verified school member with POD eligibility can skip phone OTP (BR-POD). */
   verifiedSchoolMemberWithPod?: boolean;
   recentFailedPod: boolean;
@@ -58,7 +59,7 @@ export function podEligibility(f: PodFacts): { eligible: true } | { eligible: fa
   if (f.totalKobo > f.capKobo) return { eligible: false, reason: "over_cap" };
   if (!f.allLinesInStock) return { eligible: false, reason: "needs_sourcing" };
   if (f.recentFailedPod) return { eligible: false, reason: "recent_failed_pod" };
-  if (!f.phoneVerified && !f.verifiedSchoolMemberWithPod) return { eligible: false, reason: "phone_not_verified" };
+  if (!f.contactVerified && !f.verifiedSchoolMemberWithPod) return { eligible: false, reason: "contact_not_verified" };
   return { eligible: true };
 }
 
@@ -67,7 +68,7 @@ export const POD_REASON_TEXT: Record<PodIneligibleReason, (capNaira: string) => 
   zone_not_eligible: () => "Pay on delivery is available in Abuja, Lagos and Port Harcourt delivery zones.",
   over_cap: (cap) => `Pay on delivery isn't available for orders above ${cap}.`,
   needs_sourcing: () => "Pay on delivery is only for books we have in stock.",
-  phone_not_verified: () => "Verify your phone number to pay on delivery.",
+  contact_not_verified: () => "Confirm your email address to pay on delivery.",
   recent_failed_pod: () => "Pay on delivery isn't available for this phone number. Please pay online or by transfer.",
 };
 

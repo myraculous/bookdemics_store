@@ -16,7 +16,8 @@
     "reset": "tsx --env-file-if-exists=.env scripts/reset.ts && tsx --env-file-if-exists=.env scripts/migrate.ts && tsx --env-file-if-exists=.env scripts/seed.ts",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
-    "fixtures": "tsx scripts/make-fixtures.ts"
+    "fixtures": "tsx scripts/make-fixtures.ts",
+    "catalogue:pull": "tsx scripts/pull-bookdemics.ts"
   },
   "dependencies": {
     "@bookdemics/core": "workspace:*",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "better-auth": "^1.7.29",
     "drizzle-kit": "^0.31.11",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }

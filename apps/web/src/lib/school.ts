@@ -5,7 +5,7 @@ import { currentSession } from "./authz";
 
 export async function schoolSession(next: string) {
   const s = await currentSession();
-  if (!s) redirect(`/sign-in/phone?next=${encodeURIComponent(next)}`);
+  if (!s) redirect(`/sign-in/code?next=${encodeURIComponent(next)}`);
   const orgs = await schoolMemberships(getDb(), s.user.id);
   return { session: s, orgs };
 }
@@ -25,4 +25,9 @@ export async function orNotFound<T>(p: Promise<T>): Promise<T> {
     if (err instanceof NotFoundError) notFound();
     throw err;
   }
+}
+
+/** Accounts created by a sign-in code start without a real name ("" or the old "Customer" placeholder). */
+export function isPlaceholderName(name: string | null | undefined): boolean {
+  return !name || name.trim() === "" || name === "Customer";
 }

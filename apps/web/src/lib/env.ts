@@ -15,6 +15,10 @@ const schema = z.object({
   /** Development fallback when no S3 bucket is configured: private files on local disk. Never used in production. */
   STORAGE_LOCAL_DIR: z.string().optional(),
   DEMO_OTP: z.string().regex(/^\d{6}$/).optional(),
+  /** Email delivery for sign-in codes (D-019). "resend" sends through the Resend API; empty logs codes outside production. */
+  EMAIL_PROVIDER: z.enum(["", "resend"]).default(""),
+  EMAIL_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().default("Bookdemics <orders@example.test>"),
 });
 
 export type Env = z.infer<typeof schema>;
@@ -28,6 +32,9 @@ export function env(): Env {
     }
     if (parsed.data.APP_ENV === "production" && parsed.data.DEMO_OTP) {
       throw new Error("DEMO_OTP must not be set in production");
+    }
+    if (parsed.data.APP_ENV === "production" && (parsed.data.EMAIL_PROVIDER !== "resend" || !parsed.data.EMAIL_API_KEY)) {
+      throw new Error("Production needs EMAIL_PROVIDER=resend and EMAIL_API_KEY so customers receive sign-in codes");
     }
     cached = parsed.data;
   }

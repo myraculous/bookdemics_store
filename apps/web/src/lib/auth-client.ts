@@ -1,7 +1,7 @@
 "use client";
-import { emailOTPClient, phoneNumberClient, twoFactorClient } from "better-auth/client/plugins";
+import { emailOTPClient, twoFactorClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
 export const authClient = createAuthClient({
-  plugins: [emailOTPClient(), phoneNumberClient(), twoFactorClient()],
+  plugins: [emailOTPClient(), twoFactorClient()],
 });

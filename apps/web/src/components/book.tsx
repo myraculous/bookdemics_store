@@ -1,6 +1,7 @@
 import type { EditionCard } from "@bookdemics/db";
 import { formatNaira } from "@bookdemics/core";
 import { StockBadge } from "@bookdemics/ui";
+import Image from "next/image";
 import Link from "next/link";
 
 export function formatIsbn(isbn13: string | null) {
@@ -24,9 +25,16 @@ export function Price({ kobo, className = "" }: { kobo: bigint; className?: stri
   return <span className={`tabular font-semibold text-ink-900 ${className}`}>{formatNaira(kobo)}</span>;
 }
 
-/** Neutral typographic placeholder cover (A-011): no unlicensed artwork. */
-export function Cover({ card, size = "md" }: { card: Pick<EditionCard, "titleName" | "authors" | "classes" | "subjects">; size?: "sm" | "md" | "lg" }) {
+/** Book cover: the shop's cleaned-up image when there is one (D-020), else a neutral typographic placeholder (A-011). */
+export function Cover({ card, size = "md" }: { card: Pick<EditionCard, "titleName" | "authors" | "classes" | "subjects"> & { coverImage?: string | null }; size?: "sm" | "md" | "lg" }) {
   const w = size === "sm" ? "w-16" : size === "lg" ? "w-48 md:w-56" : "w-28";
+  if (card.coverImage) {
+    return (
+      <div aria-hidden="true" className={`${w} relative aspect-[2/3] shrink-0`}>
+        <Image src={card.coverImage} alt="" fill sizes={size === "lg" ? "224px" : size === "sm" ? "64px" : "112px"} className="object-contain object-top drop-shadow-[0_2px_6px_rgb(20_24_31/0.12)]" />
+      </div>
+    );
+  }
   const band = card.classes[0] ?? card.subjects[0] ?? "";
   return (
     <div

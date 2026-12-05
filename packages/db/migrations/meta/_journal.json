@@ -36,6 +36,20 @@
       "when": 1796422856038,
       "tag": "0004_request_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796458260050,
+      "tag": "0005_contact_verification",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796458533045,
+      "tag": "0006_catalogue_covers",
+      "breakpoints": true
     }
   ]
 }

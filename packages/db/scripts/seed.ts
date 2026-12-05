@@ -1,10 +1,12 @@
 /**
- * Seed data: admin user and default settings; demo profile adds the synthetic catalogue (SL-1)
- * and schools, contacts and terms (SL-2). Payment histories arrive with SL-4 (DEMO_STORY.md §1).
- * All demo data is synthetic.
+ * Seed data: admin user, default settings and the catalogue (the real Bookdemics shop catalogue by
+ * default, D-020; the synthetic catalogue with SEED_CATALOGUE=demo for tests). The demo profile adds
+ * schools, contacts and terms (SL-2). Payment histories arrive with SL-4 (DEMO_STORY.md §1).
+ * Demo schools and people are synthetic.
  */
 import { hashPassword } from "better-auth/crypto";
 import { createDb, databaseUrl } from "../src/client";
+import { seedBookdemicsCatalogue } from "./bookdemics-catalogue";
 import { seedDemoCatalogue } from "./demo-catalogue";
 import { seedDemoSchools } from "./demo-schools";
 import { account, settings, staffRole, STAFF_ROLES, user } from "../src/schema";
@@ -51,9 +53,21 @@ for (const [key, value] of Object.entries(defaults)) {
 }
 
 const profile = process.env.SEED_PROFILE ?? (isProd ? "base" : "demo");
-if (profile === "demo") {
+// D-020: the real Bookdemics shop catalogue by default; the synthetic catalogue for automated tests,
+// whose fixtures and scenarios name synthetic titles (SEED_CATALOGUE=demo).
+const catalogue = process.env.SEED_CATALOGUE ?? "bookdemics";
+if (catalogue === "bookdemics") {
+  const r = await seedBookdemicsCatalogue(db);
+  if (r.skipped) console.log("catalogue already present");
+  else {
+    console.log(`seeded Bookdemics catalogue: ${r.editions} books, ${r.covers} with covers`);
+    if (r.hidden.length) console.log(`hidden until a price is set (${r.hidden.length}):\n  ${r.hidden.join("\n  ")}`);
+  }
+} else if (catalogue === "demo" && profile === "demo") {
   const r = await seedDemoCatalogue(db);
   console.log(r.skipped ? "demo catalogue already present" : `seeded demo catalogue: ${r.editions} editions`);
+}
+if (profile === "demo") {
   const s = await seedDemoSchools(db);
   console.log(s.skipped ? "demo schools already present" : "seeded demo schools: Greenfield Academy (Amaka), Sunrise Montessori");
 }

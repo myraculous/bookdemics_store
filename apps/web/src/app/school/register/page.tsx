@@ -1,9 +1,10 @@
-/** SC-SCH-01 school registration (SCH-002). Sign in by phone first, then tell us about the school. */
+/** SC-SCH-01 school registration (SCH-002). Sign in with an email code first, then tell us about the school. */
 import { getDb, schoolMemberships } from "@bookdemics/db";
+import { isPlaceholderName } from "@/lib/school";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
-import { PhoneSignIn } from "@/components/phone-sign-in";
+import { EmailCodeSignIn } from "@/components/email-code-sign-in";
 import { currentSession } from "@/lib/authz";
 import { registerSchoolAction } from "../actions";
 
@@ -21,14 +22,14 @@ export default async function RegisterPage() {
       <p className="mt-2 text-ink-500">Takes two minutes. You can start a booklist straight away; we approve new schools within one working day.</p>
       {!s ? (
         <section className="mt-6 rounded-lg border border-line bg-white p-4">
-          <h2 className="font-serif text-xl">1. Your phone number</h2>
-          <div className="mt-3"><PhoneSignIn next="/school/register" /></div>
+          <h2 className="font-serif text-xl">1. Your email address</h2>
+          <div className="mt-3"><EmailCodeSignIn next="/school/register" /></div>
         </section>
       ) : (
         <section className="mt-6 rounded-lg border border-line bg-white p-4">
           <h2 className="font-serif text-xl">About your school</h2>
           <ActionForm action={registerSchoolAction} submit="Register school" className="mt-3 space-y-3">
-            <label className="block text-sm font-medium">Your name<input name="contactName" autoComplete="name" defaultValue={s.user.name === "Customer" ? "" : s.user.name} className={input} /></label>
+            <label className="block text-sm font-medium">Your name<input name="contactName" autoComplete="name" defaultValue={isPlaceholderName(s.user.name) ? "" : s.user.name} className={input} /></label>
             <label className="block text-sm font-medium">Your role at the school (optional)<input name="jobTitle" placeholder="Bursar, Head teacher, Admin officer" className={input} /></label>
             <label className="block text-sm font-medium">School name<input name="schoolName" className={input} /></label>
             <fieldset>

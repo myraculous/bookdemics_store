@@ -1,0 +1,2038 @@
+{
+ "source": "https://bookdemics.com.ng/wp-json/wc/store/v1/products",
+ "fetchedAt": "2026-12-05",
+ "note": "Snapshot read through a web reader on 2026-12-05 (direct download blocked in the build sandbox). Re-run `pnpm --filter @bookdemics/db catalogue:pull` to refresh with descriptions and covers.",
+ "products": [
+  {
+   "id": 1149,
+   "name": "The 5 Love Languages: The Secret to Love that Lasts – Gary Chapman",
+   "prices": {
+    "price": "400000",
+    "regular_price": "550000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    },
+    {
+     "name": "Relationships"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2024/11/The-5-love-Languages.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1148,
+   "name": "The Power of a Praying Wife",
+   "prices": {
+    "price": "400000",
+    "regular_price": "550000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Relationships"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2024/11/The-power-of-a-praying-wife.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1090,
+   "name": "Blue Ocean Strategy",
+   "prices": {
+    "price": "450000",
+    "regular_price": "500000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/blue-ocean.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1087,
+   "name": "Good to Great",
+   "prices": {
+    "price": "550000",
+    "regular_price": "600000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/good-to-great.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1085,
+   "name": "Built to Last",
+   "prices": {
+    "price": "550000",
+    "regular_price": "600000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/100-dollar-startup.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1083,
+   "name": "The Hard Thing about Hard Things",
+   "prices": {
+    "price": "500000",
+    "regular_price": "700000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/The-Hard-Thing.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1081,
+   "name": "The $100 Startup",
+   "prices": {
+    "price": "500000",
+    "regular_price": "600000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/100-dollar-startup-2.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1076,
+   "name": "Small Business Big Money",
+   "prices": {
+    "price": "500000",
+    "regular_price": "600000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/small-business-big-money.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1074,
+   "name": "The Millionaire Next door",
+   "prices": {
+    "price": "500000",
+    "regular_price": "650000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-Assessment-Papers-Verbal-Reasoning-8-9-Bundle-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1042,
+   "name": "Bond 11+ English Assessment Papers 9-10 Years Book 1",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    },
+    {
+     "name": "Our Store"
+    },
+    {
+     "name": "Oxford primary"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-Maths-Assessment-Papers-Bk1-9-10-years.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1041,
+   "name": "Bond 11+ English Assessment Papers 9-10 Years Book 2",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    },
+    {
+     "name": "Our Store"
+    },
+    {
+     "name": "Oxford primary"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-English-Assessment-Papers-9-10-years.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1040,
+   "name": "Get Set Literacy Writing Words",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Schofield-Sims-Letter-Sounds-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1037,
+   "name": "Get Set Literacy Writing Letters",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Schofield-Sims-Letter-Sounds-2.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1035,
+   "name": "Get Set Literacy Phonics",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Schofield-Sims-Phonics.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1034,
+   "name": "Get Set Understanding the World: People, Early Years",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Schofield-Sims-People.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1033,
+   "name": "Get Set Literacy Reading & Rhyme",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Schofield-Sims-Reading-Rhyme.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1032,
+   "name": "Get Set Understanding the World: The World, Early Years",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Schofield-Sims-The-World.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1030,
+   "name": "Get Set Understanding the World: Technology, Early Years",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Schofield-Sims-Technology.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 1005,
+   "name": "Schofield & Sims Get Set Letter Sounds",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Schofield-Sims-Letter-Sounds.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 987,
+   "name": "Bond 11+: Maths, English, Verbal Reasoning, Non-verbal Reasoning: Assessment Papers: 6-7 years",
+   "prices": {
+    "price": "800000",
+    "regular_price": "1000000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-Assessment-Papers-8-9-Bundle-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 981,
+   "name": "Bond 11+: Maths Assessment Practice 10-11+ Years Book 1",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/bond-11-English.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 979,
+   "name": "Bond 11+ Assessment Practice Bundle for Age 9-10: English, Maths, Non-verbal Reasoning, Verbal Reasoning:",
+   "prices": {
+    "price": "800000",
+    "regular_price": "1000000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-Assessment-Papers-9-10-yrs-Set.jpg"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 967,
+   "name": "Bond 11+ Assessment Papers Maths 7-8 Yrs",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/bond-11-English.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 977,
+   "name": "Bond 11+: Assessment Papers, 5-6 years Bundle: English, Maths, Non-verbal Reasoning, Verbal Reasoning",
+   "prices": {
+    "price": "800000",
+    "regular_price": "1000000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-Assessment-Papers-5-6-yrs-Set.jpg"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 974,
+   "name": "Bond 11+: Verbal Reasoning: Assessment Papers: 7-8 years",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-Verbal-Reasoning-Assessment-Papers-7-8.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 970,
+   "name": "Oxford Bond 11+ Non-Verbal Reasoning Assessment Papers 7-8 Years",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/schofieldSims-Counting-3.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 960,
+   "name": "Bond 11+ Assessment Papers Maths 8-9",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-Maths-Assessment-Papers-8-9-years.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 966,
+   "name": "BOND 11+ ASSESSMENT PAPERS MATHS 5-6 YRS",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/bond-11-English.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 962,
+   "name": "Bond 11+: English Assessment Practice 10-11+ Years Book 1",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/BOND-11-ASSESSMENT-PAPERS-ENGLISH-5-6-.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 958,
+   "name": "BOND 11+ ASSESSMENT PAPERS ENGLISH 6-7",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    },
+    {
+     "name": "Our Store"
+    },
+    {
+     "name": "Oxford primary"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/bond-11-English.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 959,
+   "name": "BOND 11+ ASSESSMENT PAPERS ENGLISH 8-9",
+   "prices": {
+    "price": "220000",
+    "regular_price": "280000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/bond-11-English.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 957,
+   "name": "BOND 11+ ASSESSMENT PAPERS ENGLISH 7-8",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-English-Assessment-Papers-7-8-years-2.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 950,
+   "name": "BOND 11+ ASSESSMENT PAPERS ENGLISH 5-6",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Bond-11-English-Assessment-Papers-5-6-years.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 933,
+   "name": "Bond 11+ Assessment Papers Maths 6-7",
+   "prices": {
+    "price": "200000",
+    "regular_price": "2500000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Bond Titles"
+    },
+    {
+     "name": "Oxford primary"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/schofieldSims-Counting-7.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 924,
+   "name": "Get Set Mathematics Shape and Pattern: Reception, Ages 4-5",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    },
+    {
+     "name": "Our Store"
+    },
+    {
+     "name": "Schofield & Sims"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/SchofieldSims-Shape-and-Pattern-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 918,
+   "name": "Get Set Mathematics Adding and Subtracting: Reception, Ages 4-5",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/schofieldSims-Adding-and-Subtracting-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 902,
+   "name": "Get Set Mathematics Counting: Reception, Ages 4-5",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Get Set"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/schofieldSims-Counting-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 909,
+   "name": "Nursery Numbers Book 3",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "nursery numbers"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/SchofiedSims-Nursery-Numbers-Book-3.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 906,
+   "name": "Nursery Numbers Book 2",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "nursery numbers"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/SchofiedSims-Nursery-Numbers-Book-2.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 903,
+   "name": "Nursery Numbers Book 1",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "nursery numbers"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/schofieldSims-Wrting-Book-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 894,
+   "name": "Nursery Activity Book 3",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "activity book"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/SchofiedSims-Nursery-Activity-Book-3.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 893,
+   "name": "Nursery Writing Book 3: Early Years, Ages 3+ by Kathryn Linaker",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Writing"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/schofieldSims-Wrting-Book-3-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 888,
+   "name": "Nursery Writing Book 2: Early Years, Ages 3+ by Kathryn Linaker",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Writing"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/schofieldSims-Wrting-Book-2-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 889,
+   "name": "Nursery Activity Book 2",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "activity book"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/SchofiedSims-Nursery-Activity-Book-2.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 883,
+   "name": "Nursery Activity Book 1",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "activity book"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/SchofiedSims-Nursery-Activity-Book-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 884,
+   "name": "Nursery Writing Book 1: Early Years, Ages 3+ by Kathryn Linaker",
+   "prices": {
+    "price": "200000",
+    "regular_price": "250000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Schofield & Sims"
+    },
+    {
+     "name": "Writing"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/schofieldSims-Wrting-Book-1-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 185,
+   "name": "The Purpose Driven Life – Rick Warren",
+   "prices": {
+    "price": "500000",
+    "regular_price": "600000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2024/11/Purpose-Driven-Life.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 867,
+   "name": "Collins Mental Math 10-11",
+   "prices": {
+    "price": "220000",
+    "regular_price": "270000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "Mental Math"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-mental-math-10-11.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 866,
+   "name": "Collins Mental Math 9-10",
+   "prices": {
+    "price": "220000",
+    "regular_price": "270000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "Mental Math"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-mental-math-9-10.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 865,
+   "name": "Collins Mental Math 8-9",
+   "prices": {
+    "price": "220000",
+    "regular_price": "270000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "Mental Math"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-Mental-Math-8-9.jpg"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 864,
+   "name": "Collins Mental Math 7-8",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "Mental Math"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-mental-math-7-8.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 860,
+   "name": "Collins Mental Math 5-6",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "Mental Math"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-mental-math-5-6.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 852,
+   "name": "Collins Primary Geography 6",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "geography"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-geography-book-6.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 851,
+   "name": "Collins Primary Geography 5",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "geography"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-geography-book-5.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 850,
+   "name": "Collins Primary Geography 4",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "geography"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-geography-book-4.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 849,
+   "name": "Collins Primary Geography 3",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "geography"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-geography-book-3.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 848,
+   "name": "Collins Primary Geography 2",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "geography"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-geography-book-2.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 816,
+   "name": "Collins Primary Geography 1 & 2",
+   "prices": {
+    "price": "550000",
+    "regular_price": "600000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "geography"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-geography-book-6.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 795,
+   "name": "International Primary Science Student's Book 4 and Workbook 4",
+   "prices": {
+    "price": "600000",
+    "regular_price": "650000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "primary science"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-primary-book-4.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 793,
+   "name": "International Primary Science Student's Book 5 and Workbook 5",
+   "prices": {
+    "price": "600000",
+    "regular_price": "650000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "primary science"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-primary-book-5.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 792,
+   "name": "International Primary Science Student's Book 6 and Workbook 6",
+   "prices": {
+    "price": "600000",
+    "regular_price": "650000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "primary science"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-primary-book-6.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 791,
+   "name": "International Primary Science Student's Book 1 and Workbook 1",
+   "prices": {
+    "price": "600000",
+    "regular_price": "650000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "primary science"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-primary-book-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 790,
+   "name": "International Primary Science Student's Book 3 and Workbook 3",
+   "prices": {
+    "price": "600000",
+    "regular_price": "650000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "primary science"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-primary-book-3.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 788,
+   "name": "International Primary Science Student's Book 2 and Workbook 2",
+   "prices": {
+    "price": "600000",
+    "regular_price": "650000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "primary science"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-primary-book-2.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 786,
+   "name": "Collins Phonics and Spelling – Ages 6-7",
+   "prices": {
+    "price": "240000",
+    "regular_price": "280000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "phonics"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-phonics-6-7.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 784,
+   "name": "Collins Phonics and Spelling – Ages 9-10",
+   "prices": {
+    "price": "240000",
+    "regular_price": "280000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "phonics"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/collins-phonics-9-10.jpg"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 769,
+   "name": "Collins Phonics and Spelling – Ages 10-11",
+   "prices": {
+    "price": "240000",
+    "regular_price": "280000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "phonics"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/phonics-10-11.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 767,
+   "name": "Collins Phonics and Spelling – Ages 7-8",
+   "prices": {
+    "price": "240000",
+    "regular_price": "280000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "phonics"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/phonics-7-8.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 763,
+   "name": "Collins Phonics and Spelling – Ages 8-9",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "phonics"
+    },
+    {
+     "name": "Publishers"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/phonics-8-9.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 764,
+   "name": "Collins Phonics and Spelling – Ages 5-6",
+   "prices": {
+    "price": "0",
+    "regular_price": "0",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "phonics"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/phonics-5-6.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 761,
+   "name": "Collins Phonic And Spelling Ages 4-5",
+   "prices": {
+    "price": "240000",
+    "regular_price": "280000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "phonics"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/phonics-4-5.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 759,
+   "name": "Collins English Skills (Book 6)",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "English Skills"
+    },
+    {
+     "name": "Publishers"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/english-book-6.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 757,
+   "name": "Collins English Skills (Book 5)",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "English Skills"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/english-book-5.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 753,
+   "name": "Collins English Skills (Book 4)",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "English Skills"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/english-book-4.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 750,
+   "name": "Collins English Skills (Book 3)",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "English Skills"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/english-book-3.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 747,
+   "name": "Collins English Skills (Book 2)",
+   "prices": {
+    "price": "250000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "English Skills"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/english-book-2.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 742,
+   "name": "Collins English Skills (Book 1)",
+   "prices": {
+    "price": "260000",
+    "regular_price": "300000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Collins"
+    },
+    {
+     "name": "English Skills"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/english-book-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 685,
+   "name": "Influence – The Psychology of Persuasion",
+   "prices": {
+    "price": "850000",
+    "regular_price": "900000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/A-for-C-3.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 683,
+   "name": "Rich Dad Poor Dad – Robert Kiyosaki",
+   "prices": {
+    "price": "380000",
+    "regular_price": "400000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/A-for-C-2.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 681,
+   "name": "The Psychology Of Money – Morgan Housel",
+   "prices": {
+    "price": "500000",
+    "regular_price": "550000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "financial intelligence"
+    },
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/pyscho_of_money.jpg"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 678,
+   "name": "Why \"A\" Students Work For \"C\" Students",
+   "prices": {
+    "price": "350000",
+    "regular_price": "400000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/A-for-C.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 676,
+   "name": "Zero To One: Notes On Startups, Or How To Build The Future By Peter Thiel , Blake Masters",
+   "prices": {
+    "price": "500000",
+    "regular_price": "550000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/zero-to-one.jpg"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 673,
+   "name": "Atomic Habits ( Tiny Changes , Big Results)",
+   "prices": {
+    "price": "600000",
+    "regular_price": "700000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/A-for-C-1.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 666,
+   "name": "Morning Inspiration: Tuning Into The Voice Of The Holy Spirit – Benny Hinn",
+   "prices": {
+    "price": "500000",
+    "regular_price": "550000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/Good-morning-Holy-Spirit.jpg"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 179,
+   "name": "The Altar Of His Presence- Robert Stone",
+   "prices": {
+    "price": "500000",
+    "regular_price": "600000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2025/08/good-morning-hspirit.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 190,
+   "name": "Start with Why – Simon Sinek",
+   "prices": {
+    "price": "550000",
+    "regular_price": "600000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2024/11/Start-with-Why.jpg"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 188,
+   "name": "The One Thing: The Surprisingly Simple Truth Behind Extraordinary Results",
+   "prices": {
+    "price": "2300",
+    "regular_price": "2300",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2024/11/The-One-Thing.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 180,
+   "name": "Ikigai: The Japanese Secret To A Long And Happy Life",
+   "prices": {
+    "price": "450000",
+    "regular_price": "500000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2023/11/14.jpg"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 178,
+   "name": "The 80/20 Principle: The Secret To Success By Achieving More With Less",
+   "prices": {
+    "price": "1200",
+    "regular_price": "1200",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2024/11/The-80_20-principle.png"
+    }
+   ],
+   "is_in_stock": false
+  },
+  {
+   "id": 177,
+   "name": "The Girl from Bletchley Park: Heartbreaking",
+   "prices": {
+    "price": "1400",
+    "regular_price": "1700",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2023/11/11.jpg"
+    }
+   ],
+   "is_in_stock": false
+  },
+  {
+   "id": 176,
+   "name": "Ben Carson M.D.'s Think Big: A Blueprint For Achieving Success",
+   "prices": {
+    "price": "450000",
+    "regular_price": "500000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2024/11/Think-Big.png"
+    }
+   ],
+   "is_in_stock": true
+  },
+  {
+   "id": 173,
+   "name": "The Outcast Girls – Shirley Dickson",
+   "prices": {
+    "price": "1000",
+    "regular_price": "1000",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2023/11/07.jpg"
+    }
+   ],
+   "is_in_stock": false
+  },
+  {
+   "id": 152,
+   "name": "The 7 Habits of Highly Effective People: Powerful Lessons in Personal Change",
+   "prices": {
+    "price": "3200",
+    "regular_price": "3500",
+    "currency_minor_unit": 2
+   },
+   "categories": [
+    {
+     "name": "Inspirational Books"
+    },
+    {
+     "name": "Our Store"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://bookdemics.com.ng/wp-content/uploads/2024/11/The7Habits.png"
+    }
+   ],
+   "is_in_stock": false
+  }
+ ]
+}

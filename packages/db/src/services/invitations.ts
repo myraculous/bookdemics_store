@@ -20,7 +20,7 @@ export async function createInvitation(
 ) {
   const phone = input.phone ? normaliseNgPhone(input.phone) : null;
   if (input.phone && !phone) throw new DomainError("invalid_phone", "Enter a Nigerian phone number, for example 0803 000 0000");
-  if (!phone && !input.email) throw new DomainError("contact_required", "Enter the contact's phone number or email");
+  if (!phone && !input.email) throw new DomainError("contact_required", "Enter the contact's email (or a WhatsApp number)");
   if (!input.contactName.trim()) throw new DomainError("name_required", "Enter the contact's name");
   if (!input.roles.length) throw new DomainError("role_required", "Choose at least one role");
   const token = randomBytes(24).toString("base64url");
@@ -38,7 +38,7 @@ export async function createInvitation(
         requestId: input.requestId ?? null,
         contactName: input.contactName.trim().slice(0, 100),
         phone,
-        email: input.email?.trim() || null,
+        email: input.email?.trim().toLowerCase() || null,
         roles: input.roles,
         tokenHash: hash(token),
         expiresAt: new Date(Date.now() + INVITE_TTL_DAYS * 86_400_000),

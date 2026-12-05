@@ -7,7 +7,7 @@ const base = {
   totalKobo: 12_000_000n,
   capKobo: 15_000_000n,
   allLinesInStock: true,
-  phoneVerified: true,
+  contactVerified: true,
   recentFailedPod: false,
 };
 
@@ -22,8 +22,8 @@ describe("checkout rules", () => {
     expect(podEligibility({ ...base, totalKobo: 18_000_000n })).toEqual({ eligible: false, reason: "over_cap" });
     expect(podEligibility({ ...base, zonePodEligible: false })).toEqual({ eligible: false, reason: "zone_not_eligible" });
     expect(podEligibility({ ...base, allLinesInStock: false })).toEqual({ eligible: false, reason: "needs_sourcing" });
-    expect(podEligibility({ ...base, phoneVerified: false })).toEqual({ eligible: false, reason: "phone_not_verified" });
-    expect(podEligibility({ ...base, phoneVerified: false, verifiedSchoolMemberWithPod: true })).toEqual({ eligible: true });
+    expect(podEligibility({ ...base, contactVerified: false })).toEqual({ eligible: false, reason: "contact_not_verified" });
+    expect(podEligibility({ ...base, contactVerified: false, verifiedSchoolMemberWithPod: true })).toEqual({ eligible: true });
     expect(podEligibility({ ...base, recentFailedPod: true })).toEqual({ eligible: false, reason: "recent_failed_pod" });
     expect(podEligibility({ ...base, totalKobo: 15_000_000n })).toEqual({ eligible: true }); // cap is inclusive
   });

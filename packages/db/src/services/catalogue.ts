@@ -6,6 +6,8 @@ import { looksLikeIsbn, normaliseIsbn, stockStatus, type StockBadgeStatus } from
 import { and, asc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import type { DbOrTx } from "../client";
 import {
+  curatedList,
+  curatedListItem,
   curriculum,
   edition,
   editionClass,
@@ -39,6 +41,8 @@ export interface EditionCard {
   stock: StockBadgeStatus;
   classes: string[];
   subjects: string[];
+  /** Public cover image path, or null for the typographic placeholder (A-011). */
+  coverImage: string | null;
 }
 
 const availableExpr = sql<number>`coalesce((select sum(${stockLevel.onHand} - ${stockLevel.reserved}) from ${stockLevel} where ${stockLevel.editionId} = ${edition.id}), 0)::int`;
@@ -65,6 +69,7 @@ function cardSelect() {
     available: availableExpr,
     classes: classesExpr,
     subjects: subjectsExpr,
+    coverImage: edition.coverImage,
   };
 }
 
@@ -204,4 +209,24 @@ export async function taxonomy(db: DbOrTx) {
     db.select().from(publisher).orderBy(asc(publisher.name)),
   ]);
   return { levels, classes, subjects, curricula, publishers };
+}
+
+/** Class ids that have at least one active edition, so empty classes can be hidden on the home page. */
+export async function classIdsWithBooks(db: DbOrTx): Promise<Set<string>> {
+  const rows = await db
+    .selectDistinct({ id: editionClass.classId })
+    .from(editionClass)
+    .innerJoin(edition, eq(edition.id, editionClass.editionId))
+    .where(eq(edition.status, "active"));
+  return new Set(rows.map((r) => r.id));
+}
+
+/** The home page's featured list: the curated list with the lowest sort. */
+export async function featuredList(db: DbOrTx, limit = 4) {
+  const [list] = await db.select().from(curatedList).orderBy(asc(curatedList.sort), asc(curatedList.name)).limit(1);
+  if (!list) return null;
+  const items = await db.select({ editionId: curatedListItem.editionId }).from(curatedListItem).where(eq(curatedListItem.listId, list.id)).orderBy(asc(curatedListItem.sort)).limit(limit);
+  const cards = await editionsByIds(db, items.map((i) => i.editionId));
+  const byId = new Map(cards.map((c) => [c.editionId, c]));
+  return { list, cards: items.map((i) => byId.get(i.editionId)).filter((c): c is EditionCard => !!c) };
 }

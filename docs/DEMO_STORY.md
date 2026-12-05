@@ -19,7 +19,7 @@ Reset: `pnpm db:reset && pnpm db:seed --profile demo` (created in SL-0/SL-1). De
 | Halima Sule | Staff: finance | halima@bookdemics.example.test | — |
 | Admin | Staff: admin | admin@bookdemics.example.test | — |
 
-**Seeded so far (SL-2):** admin `admin@bookdemics.example.test`; Amaka Danjuma signs in by phone code at `/sign-in/phone` with **0803 000 0301** (Greenfield Academy buyer, approver and school admin); Sunrise Montessori is active with no users (Mrs. Bello joins through an invitation). Outside production the code is printed in the web server log. Other personas arrive with the slices that need them.
+**Seeded so far (SL-2):** admin `admin@bookdemics.example.test`; Amaka Danjuma signs in with an email code at `/sign-in/code` with **amaka@greenfield.example.test** (Greenfield Academy buyer, approver and school admin); Sunrise Montessori is active with no users (Mrs. Bello joins through an invitation). Outside production (and with `DEMO_OTP` set) the code is printed in the web server log. The store shows the real Bookdemics catalogue by default; the story anchors below (New Horizon Mathematics, the WhatsApp fixtures) need the synthetic catalogue: `SEED_CATALOGUE=demo pnpm db:reset`. Other personas arrive with the slices that need them.
 
 Organisations: Greenfield Academy (active; credit approved 21 days, basis invoice date, limit ₦2,000,000; coupon GREENFIELD10; 2025/26 First term request R-0901 with 20 lines and a fulfilled order), Sunrise Montessori (active, no users), Crestview Schools (active).
 

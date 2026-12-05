@@ -9,7 +9,7 @@ import { and, desc, eq } from "drizzle-orm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ADMIN_STATE, AMAKA_STATE } from "./global-setup";
-import { freshPhone, latestPhoneOtp } from "./otp";
+import { freshEmail, latestEmailOtp } from "./otp";
 
 const FIXTURES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../fixtures");
 
@@ -25,13 +25,13 @@ async function count(page: Page, chip: string) {
   return Number(text);
 }
 
-/** Phone sign-in through the UI; the code is read from the database (never shown on screen). */
-async function phoneSignIn(page: Page, phoneE164: string) {
-  const phone = page.getByLabel("Phone number");
-  if (!(await phone.inputValue())) await phone.fill(`0${phoneE164.slice(4)}`);
+/** Email-code sign-in through the UI; the code is read from the database (never shown on screen). */
+async function emailSignIn(page: Page, email: string) {
+  const field = page.getByLabel("Email address");
+  if ((await field.inputValue()) !== email) await field.fill(email);
   await page.getByRole("button", { name: "Send code" }).click();
   await expect(page.getByLabel("6-digit code")).toBeVisible();
-  await page.getByLabel("6-digit code").fill(await latestPhoneOtp(phoneE164));
+  await page.getByLabel("6-digit code").fill(await latestEmailOtp(email));
   await page.getByRole("button", { name: "Continue" }).click();
 }
 
@@ -160,22 +160,24 @@ test.describe("AC-04 staff intake, voice-note correction and invitation", () => 
     await staff.getByRole("button", { name: "Send to school to confirm" }).click();
     await expect(staff.getByText("Waiting on school confirmation").first()).toBeVisible();
 
-    const phone = freshPhone();
+    const contactEmail = freshEmail("bello");
     await staff.getByLabel("Contact name").fill("Mrs. Bello");
-    await staff.getByLabel("Phone", { exact: true }).fill(`0${phone.slice(4)}`);
+    await staff.getByLabel("Email", { exact: true }).fill(contactEmail);
+    await staff.getByLabel("WhatsApp number (optional)").fill("0803 555 0123");
     await staff.getByRole("button", { name: "Create invitation" }).click();
     const message = await staff.getByTestId("invite-message").inputValue();
     const link = message.match(/https?:\/\/\S+\/invite\/[\w-]+/)?.[0];
     expect(link, "invite link in message").toBeTruthy();
     const invitePath = new URL(link!).pathname;
 
-    // The contact opens the link, signs up by phone and lands on the request.
+    // The contact opens the link, signs up with an email code and lands on the request.
     const schoolCtx = await browser.newContext({ ...info.project.use });
     const school = await schoolCtx.newPage();
     await school.goto(invitePath);
     await expect(school.getByText(`invited to Sunrise Montessori by Bookdemics to review Request ${ref}`)).toBeVisible();
     await noHorizontalOverflow(school);
-    await phoneSignIn(school, phone);
+    await expect(school.getByLabel("Email address")).toHaveValue(contactEmail);
+    await emailSignIn(school, contactEmail);
     await expect(school).toHaveURL(new RegExp(`/school/requests/${ref}(\\?welcome=1)?$`));
     const schoolEnglish = school.getByTestId("request-line").filter({ hasText: "Bright Path English Pupil's Book 3" });
     await expect(schoolEnglish.getByTestId("line-qty")).toContainText("45");
@@ -191,8 +193,7 @@ test.describe("AC-04 staff intake, voice-note correction and invitation", () => 
       const otherCtx = await browser.newContext({ ...info.project.use });
       const other = await otherCtx.newPage();
       await other.goto(invitePath);
-      await other.getByLabel("Phone number").fill("");
-      await phoneSignIn(other, freshPhone());
+      await emailSignIn(other, freshEmail("other"));
       await expect(other.getByText("already been used by someone else")).toBeVisible();
       await otherCtx.close();
     }

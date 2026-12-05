@@ -44,18 +44,24 @@ Sign in to the Staff Console at `/staff` with `admin@bookdemics.example.test` / 
 - `S3_*` — private bucket; no public access.
 - `STORAGE_LOCAL_DIR` (optional, non-production only) — when `S3_ACCESS_KEY_ID`/`S3_SECRET_ACCESS_KEY` are empty, uploads are stored here (default `apps/web/.data/storage`, gitignored). Useful without Docker/MinIO.
 
+## Catalogue
+
+- `pnpm db:reset` seeds the real Bookdemics catalogue from `packages/db/data/bookdemics-store-api.snapshot.json` (D-020). Books without a sensible price are hidden; the seed prints the list.
+- `pnpm --filter @bookdemics/db catalogue:pull` refreshes that snapshot from bookdemics.com.ng and downloads the covers: each is flattened onto white, trimmed, resized to fit 480×640 and saved as WebP in `apps/web/public/covers/bookdemics/`. Run it on a machine that can reach the site, commit the snapshot, `data/bookdemics-covers.json` and the covers, then reseed.
+- Automated tests use the synthetic catalogue: `SEED_CATALOGUE=demo pnpm db:reset` before `pnpm test:e2e` (CI sets it).
+
 ## Fixtures and browser tests
 
 - `pnpm --filter @bookdemics/db fixtures` regenerates `fixtures/greenfield_jss1_booklist.xlsx`, `fixtures/sunrise_whatsapp.txt` and `fixtures/sunrise_note.ogg` (needs `ffmpeg` for the audio).
-- `pnpm test:e2e` signs the admin and Amaka in once (saved under `apps/web/e2e/.auth/`, gitignored) because sign-in and phone codes are rate-limited (10 and 5 a minute). Phone codes are read from the `verification` table.
+- `pnpm test:e2e` signs the admin and Amaka in once (saved under `apps/web/e2e/.auth/`, gitignored) because sign-in and code sending are rate-limited (10 and 5 a minute). Email codes are read from the `verification` table.
 
 ## Providers
 
 | Provider | Variables | Without it |
 |---|---|---|
 | Paystack (D-010) | `PAYSTACK_SECRET_KEY`, `PAYSTACK_PUBLIC_KEY`; webhook URL `https://<host>/api/payments/paystack/webhook` (SL-1) | Test payment (non-production) and manual bank transfer |
-| Email | `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_FROM` (SL-4) | One-time codes logged in non-production; manual share path |
-| SMS | `SMS_PROVIDER`, `SMS_API_KEY` (SL-4) | Email one-time codes |
+| Email (D-019) | `EMAIL_PROVIDER=resend`, `EMAIL_API_KEY` (Resend), `EMAIL_FROM` (a verified sender domain). Required in production: sign-in and pay-on-delivery codes go by email. | Codes logged in the web server output (non-production only) |
+| SMS | Not used (D-019) | — |
 | Payvidence (D-011) | `INVOICING_PROVIDER=payvidence_manual` | Manual export and invoice link (only mode until an API is confirmed) |
 | WhatsApp | none (D-014: Business app) | Copy message / open WhatsApp |
 | Transcription | none (D-015: staff type transcripts) | Manual transcript field |

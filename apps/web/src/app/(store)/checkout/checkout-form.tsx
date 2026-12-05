@@ -23,6 +23,7 @@ export function CheckoutForm({ lines, zones }: { lines: Line[]; zones: Zone[] })
   const [idempotencyKey, setKey] = useState(() => crypto.randomUUID());
   const [zoneId, setZoneId] = useState<string>("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [method, setMethod] = useState<string>("");
   const [quote, setQuote] = useState<CheckoutQuote | null>(null);
   const [quoteError, setQuoteError] = useState<string | null>(null);
@@ -34,9 +35,9 @@ export function CheckoutForm({ lines, zones }: { lines: Line[]; zones: Zone[] })
   const zone = zones.find((z) => z.id === zoneId);
   const subtotal = useMemo(() => lines.reduce((s, l) => s + BigInt(l.unitPriceKobo) * BigInt(l.qty), 0n), [lines]);
 
-  function refreshQuote(nextZone = zoneId, nextPhone = phone) {
+  function refreshQuote(nextZone = zoneId, nextPhone = phone, nextEmail = email) {
     startQuote(async () => {
-      const q = await quoteCheckoutAction({ zoneId: nextZone || null, phone: nextPhone });
+      const q = await quoteCheckoutAction({ zoneId: nextZone || null, phone: nextPhone, email: nextEmail });
       if (!q.ok) setQuoteError(q.error);
       else {
         setQuote(q);
@@ -134,9 +135,19 @@ export function CheckoutForm({ lines, zones }: { lines: Line[]; zones: Zone[] })
           </div>
           <div>
             <label htmlFor="email" className="block font-medium text-ink-900">
-              Email <span className="font-normal text-ink-500">(optional)</span>
+              Email <span className="font-normal text-ink-500">(optional; needed for pay on delivery)</span>
             </label>
-            <input id="email" name="email" type="email" autoComplete="email" aria-invalid={fieldError === "email"} className={field} />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              aria-invalid={fieldError === "email"}
+              className={field}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onBlur={() => refreshQuote(zoneId, phone, email)}
+            />
           </div>
         </fieldset>
 
@@ -216,15 +227,15 @@ export function CheckoutForm({ lines, zones }: { lines: Line[]; zones: Zone[] })
               </span>
             </label>
           ))}
-          {pod && !pod.available && pod.reason === "phone_not_verified" ? (
+          {pod && !pod.available && pod.reason === "contact_not_verified" ? (
             <div className="rounded-md border border-line bg-white p-3">
-              <p className="text-sm text-ink-900">To pay on delivery, confirm your phone number with a 6-digit code.</p>
+              <p className="text-sm text-ink-900">To pay on delivery, confirm your email address with a 6-digit code. Enter your email above, then send the code.</p>
               <div className="mt-2 flex flex-wrap items-end gap-2">
                 <Button
                   type="button"
                   variant="secondary"
                   onClick={async () => {
-                    const r = await sendPodCodeAction(phone);
+                    const r = await sendPodCodeAction(email);
                     setPodMsg(r.ok ? { tone: "info", text: r.message! } : { tone: "error", text: r.error! });
                   }}
                 >
@@ -238,8 +249,8 @@ export function CheckoutForm({ lines, zones }: { lines: Line[]; zones: Zone[] })
                   type="button"
                   variant="secondary"
                   onClick={async () => {
-                    const r = await verifyPodCodeAction(phone, code);
-                    setPodMsg(r.ok ? { tone: "success", text: "Phone confirmed." } : { tone: "error", text: r.error! });
+                    const r = await verifyPodCodeAction(email, code);
+                    setPodMsg(r.ok ? { tone: "success", text: "Email confirmed." } : { tone: "error", text: r.error! });
                     if (r.ok) refreshQuote(zoneId, phone);
                   }}
                 >

@@ -17,8 +17,8 @@ import {
   placeOrder,
   recordManualPayment,
   recordReturn,
-  startPhoneVerification,
-  confirmPhoneVerification,
+  startContactVerification,
+  confirmContactVerification,
   type CheckoutInput,
 } from "./orders";
 
@@ -106,14 +106,14 @@ describe.skipIf(!testDatabaseUrl)("orders and inventory (integration)", () => {
     if (r.status === "placed") expect((await db.select().from(order).where(eq(order.id, r.orderId)))[0]!.status).toBe("expired");
   });
 
-  it("SC-PUB-05: pay on delivery needs a verified phone, then confirms immediately", async () => {
+  it("SC-PUB-05: pay on delivery needs an email confirmed by code (D-019), then confirms immediately", async () => {
     const e = await makeEdition(db, { publisherId: fx.publisherId, name: "POD Primer", priceKobo: 500_000n, onHand: 3 });
     const anonymousId = randomUUID();
-    const base = checkout(e.id, 500_000n, { anonymousId, paymentMethod: "pod", expectedTotalKobo: 700_000n });
-    expect(await placeOrder(db, base)).toMatchObject({ status: "rejected", reason: expect.stringContaining("Verify your phone") });
-    const code = await startPhoneVerification(db, anonymousId, "+2348000000101", "000000");
-    expect(await confirmPhoneVerification(db, anonymousId, "+2348000000101", "111111")).toBe(false);
-    expect(await confirmPhoneVerification(db, anonymousId, "+2348000000101", code)).toBe(true);
+    const base = checkout(e.id, 500_000n, { anonymousId, paymentMethod: "pod", expectedTotalKobo: 700_000n, contact: { name: "Ngozi Okafor", phone: "+2348000000101", email: "ngozi@example.test" } });
+    expect(await placeOrder(db, base)).toMatchObject({ status: "rejected", reason: expect.stringContaining("Confirm your email") });
+    const code = await startContactVerification(db, anonymousId, "Ngozi@Example.test", "000000");
+    expect(await confirmContactVerification(db, anonymousId, "ngozi@example.test", "111111")).toBe(false);
+    expect(await confirmContactVerification(db, anonymousId, "ngozi@example.test", code)).toBe(true);
     const r = await placeOrder(db, { ...base, idempotencyKey: randomUUID() });
     expect(r.status).toBe("placed");
     if (r.status === "placed") expect((await db.select().from(order).where(eq(order.id, r.orderId)))[0]!.status).toBe("confirmed");
