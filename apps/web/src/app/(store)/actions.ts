@@ -7,7 +7,7 @@ import { normaliseNgPhone } from "@bookdemics/core";
 import {
   addToCart,
   cartView,
-  confirmPhoneVerification,
+  confirmContactVerification,
   DomainError,
   emitServerEvent,
   getDb,
@@ -16,7 +16,7 @@ import {
   placeOrder,
   schema,
   setCartQty,
-  startPhoneVerification,
+  startContactVerification,
   editionsByIds,
 } from "@bookdemics/db";
 import { computeTotals, type PriceChange } from "@bookdemics/core";
@@ -24,6 +24,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { codeEmail, sendEmail } from "@/lib/email";
 import { env } from "@/lib/env";
 import { allowTestPayments } from "@/lib/flags";
 import { paystackConfigured } from "@/lib/payments/paystack";
@@ -106,12 +107,12 @@ export interface CheckoutQuote {
   ok: true;
   totals: { subtotal: string; delivery: string; total: string };
   methods: Array<{ id: string; label: string; available: boolean; note?: string; reason?: string }>;
-  phoneVerified: boolean;
+  contactVerified: boolean;
   zoneKind: string | null;
 }
 
-/** Recalculate fee, total and payment options when zone or phone changes. */
-export async function quoteCheckoutAction(input: { zoneId: string | null; phone: string }): Promise<CheckoutQuote | { ok: false; error: string }> {
+/** Recalculate fee, total and payment options when zone, phone or email changes. */
+export async function quoteCheckoutAction(input: { zoneId: string | null; phone: string; email?: string }): Promise<CheckoutQuote | { ok: false; error: string }> {
   const anonymousId = await ensureAnonId();
   const db = getDb();
   const cart = await cartView(db, anonymousId);
@@ -127,6 +128,7 @@ export async function quoteCheckoutAction(input: { zoneId: string | null; phone:
     totalKobo: totals.totalKobo,
     allLinesInStock: cart.lines.every((l) => l.shortBy === 0),
     phone,
+    email: validEmail(input.email),
     anonymousId,
     paystackConfigured: paystackConfigured(),
     allowTestPayments: allowTestPayments(),
@@ -135,26 +137,35 @@ export async function quoteCheckoutAction(input: { zoneId: string | null; phone:
     ok: true,
     totals: { subtotal: totals.subtotalKobo.toString(), delivery: totals.deliveryFeeKobo.toString(), total: totals.totalKobo.toString() },
     methods: opts.methods,
-    phoneVerified: opts.phoneVerified,
+    contactVerified: opts.contactVerified,
     zoneKind: zone?.kind ?? null,
   };
 }
 
-export async function sendPodCodeAction(phoneInput: string): Promise<{ ok: boolean; error?: string; message?: string }> {
-  const phone = normaliseNgPhone(phoneInput);
-  if (!phone) return { ok: false, error: "Enter a Nigerian phone number first." };
+const validEmail = (v: string | undefined | null) => {
+  const e = (v ?? "").trim().toLowerCase();
+  return z.string().email().safeParse(e).success ? e : null;
+};
+
+/** BR-POD: confirm the buyer's email with a one-time code before pay on delivery (D-019: email, not SMS). */
+export async function sendPodCodeAction(emailInput: string): Promise<{ ok: boolean; error?: string; message?: string }> {
+  const email = validEmail(emailInput);
+  if (!email) return { ok: false, error: "Enter your email address first." };
   const anonymousId = await ensureAnonId();
-  const code = await startPhoneVerification(getDb(), anonymousId, phone, env().DEMO_OTP);
-  // SMS provider arrives with notifications (SL-4). Until then, non-production logs the code.
-  if (env().APP_ENV !== "production") console.info(`[checkout] POD code for ${phone}: ${code}`);
-  return { ok: true, message: `We sent a 6-digit code to ${phone}.` };
+  const code = await startContactVerification(getDb(), anonymousId, email, env().DEMO_OTP);
+  try {
+    await sendEmail({ to: email, ...codeEmail(code, "pay-on-delivery") });
+  } catch {
+    return { ok: false, error: "We couldn't send the email. Check the address or choose another way to pay." };
+  }
+  return { ok: true, message: `We emailed a 6-digit code to ${email}.` };
 }
 
-export async function verifyPodCodeAction(phoneInput: string, code: string): Promise<{ ok: boolean; error?: string }> {
-  const phone = normaliseNgPhone(phoneInput);
-  if (!phone || !/^\d{6}$/.test(code)) return { ok: false, error: "Enter the 6-digit code." };
+export async function verifyPodCodeAction(emailInput: string, code: string): Promise<{ ok: boolean; error?: string }> {
+  const email = validEmail(emailInput);
+  if (!email || !/^\d{6}$/.test(code)) return { ok: false, error: "Enter the 6-digit code." };
   const anonymousId = await ensureAnonId();
-  const ok = await confirmPhoneVerification(getDb(), anonymousId, phone, code);
+  const ok = await confirmContactVerification(getDb(), anonymousId, email, code);
   return ok ? { ok: true } : { ok: false, error: "That code didn't match. Check it or send a new one." };
 }
 

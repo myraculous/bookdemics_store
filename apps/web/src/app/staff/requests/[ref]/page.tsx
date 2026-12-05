@@ -113,7 +113,7 @@ export default async function WorkspacePage({ params }: { params: Promise<{ ref:
               <ul className="mt-1 space-y-1 text-sm">
                 {v.invites.map((i) => (
                   <li key={i.id} className="flex flex-wrap items-center gap-2">
-                    {i.contactName} · {i.phone ?? i.email} · {i.status}{i.openedAt ? " · opened" : ""}
+                    {i.contactName} · {i.email ?? i.phone} · {i.status}{i.openedAt ? " · opened" : ""}
                     {i.status === "active" ? (
                       <form action={revokeInviteAction}><input type="hidden" name="requestId" value={r.id} /><input type="hidden" name="invitationId" value={i.id} /><button className="text-xs text-rose-700 underline">Revoke</button></form>
                     ) : null}

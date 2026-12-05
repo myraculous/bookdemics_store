@@ -1,5 +1,5 @@
 /** S-PUB-01 Home (DF-01, DF-02). */
-import { browse, getDb, taxonomy } from "@bookdemics/db";
+import { classIdsWithBooks, featuredList, getDb, taxonomy } from "@bookdemics/db";
 import Link from "next/link";
 import { TitleGroup } from "@/components/book";
 import { Track } from "@/components/track";
@@ -9,8 +9,11 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   const db = getDb();
   const tax = await taxonomy(db);
-  const featured = (await browse(db, { class: "jss-1" })).slice(0, 4);
-  const levelClasses = tax.levels.map((l) => ({ level: l, classes: tax.classes.filter((c) => c.levelId === l.id) }));
+  const [featured, withBooks] = await Promise.all([featuredList(db, 4), classIdsWithBooks(db)]);
+  // Only classes that have books; a level with none is left out.
+  const levelClasses = tax.levels
+    .map((l) => ({ level: l, classes: tax.classes.filter((c) => c.levelId === l.id && withBooks.has(c.id)) }))
+    .filter((g) => g.classes.length > 0);
   return (
     <main id="main">
       <Track event="landing_viewed" props={{ page_type: "home", slug: "/" }} />
@@ -75,21 +78,23 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="jss1" className="mx-auto max-w-6xl px-4 pb-12">
-        <div className="flex items-end justify-between">
-          <h2 id="jss1" className="text-2xl">
-            Popular for JSS 1
-          </h2>
-          <Link href="/lists/jss-1-core-textbooks" className="text-sm text-emerald-700 hover:underline">
-            See the JSS 1 core list
-          </Link>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {featured.map((g) => (
-            <TitleGroup key={g.titleId} group={g} />
-          ))}
-        </div>
-      </section>
+      {featured && featured.cards.length ? (
+        <section aria-labelledby="featured" className="mx-auto max-w-6xl px-4 pb-12">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="featured" className="text-2xl">
+              {featured.list.name}
+            </h2>
+            <Link href={`/lists/${featured.list.slug}`} className="shrink-0 text-sm text-emerald-700 hover:underline">
+              See the whole list
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {featured.cards.map((c) => (
+              <TitleGroup key={c.editionId} group={{ titleName: c.titleName, authors: c.authors, editions: [c] }} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="mx-auto max-w-6xl px-4">
         <div className="rounded-xl border border-line bg-white px-6 py-8 md:flex md:items-center md:justify-between">

@@ -47,6 +47,10 @@ export const edition = pgTable(
     supersededByEditionId: uuid("superseded_by_edition_id"),
     coverAttachmentId: uuid("cover_attachment_id"),
     coverLicence: text("cover_licence"),
+    /** Public cover image path (e.g. /covers/bookdemics/<slug>.webp). Covers are not private documents. */
+    coverImage: text("cover_image"),
+    /** Where this edition was imported from (e.g. bookdemics.com.ng product 1149), for refreshes. */
+    sourceRef: text("source_ref"),
     weightG: integer("weight_g"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -120,6 +124,8 @@ export const curatedList = pgTable("curated_list", {
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
   description: text("description"),
+  /** Lowest sort is featured on the home page. */
+  sort: integer("sort").notNull().default(0),
 });
 
 export const curatedListItem = pgTable(

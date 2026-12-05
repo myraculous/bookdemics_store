@@ -7,20 +7,15 @@ import type { Db } from "../src/client";
 import {
   curatedList,
   curatedListItem,
-  curriculum,
-  deliveryZone,
   edition,
   editionClass,
   editionCurriculum,
   editionSubject,
-  level,
-  location,
   publisher,
-  schoolClass,
-  subject,
   title,
 } from "../src/schema";
 import * as inventory from "../src/services/inventory";
+import { LEVELS, naira, seedCatalogueBase, slugify } from "./catalogue-base";
 
 function isbn(n: number): string {
   const first12 = `978000${String(n).padStart(6, "0")}`;
@@ -28,34 +23,7 @@ function isbn(n: number): string {
   for (let i = 0; i < 12; i++) t += Number(first12[i]) * (i % 2 ? 3 : 1);
   return first12 + ((10 - (t % 10)) % 10);
 }
-const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-const naira = (n: number) => BigInt(n) * 100n;
 
-const LEVELS = [
-  { slug: "nursery", name: "Nursery", classes: ["Nursery 1", "Nursery 2"] },
-  { slug: "primary", name: "Primary", classes: ["Primary 1", "Primary 2", "Primary 3", "Primary 4", "Primary 5", "Primary 6"] },
-  { slug: "junior-secondary", name: "Junior Secondary", classes: ["JSS 1", "JSS 2", "JSS 3"] },
-  { slug: "senior-secondary", name: "Senior Secondary", classes: ["SS 1", "SS 2", "SS 3"] },
-];
-const SUBJECTS = [
-  "Mathematics",
-  "English Language",
-  "Basic Science",
-  "Basic Technology",
-  "Social Studies",
-  "Civic Education",
-  "Biology",
-  "Chemistry",
-  "Physics",
-  "Literature in English",
-  "Economics",
-  "Agricultural Science",
-  "Computer Studies",
-  "Christian Religious Studies",
-  "Islamic Studies",
-  "French",
-];
-const CURRICULA = ["NERDC (UBE)", "WAEC", "NECO", "BECE", "JAMB/UTME", "Cambridge IGCSE", "Cambridge Checkpoint"];
 const PUBLISHERS = ["Savannah Press", "Ivory Crest Publishers", "Niger Bend Books", "Zuma Rock Educational", "Harmattan House", "Delta Lantern Press"];
 const SERIES_BY_SUBJECT: Record<string, string> = {
   Mathematics: "New Horizon Mathematics",
@@ -89,35 +57,7 @@ export async function seedDemoCatalogue(db: Db) {
   const existing = await db.select({ id: edition.id }).from(edition).limit(1);
   if (existing.length) return { skipped: true, editions: 0 };
 
-  await db.insert(location).values({ slug: inventory.DEFAULT_LOCATION_SLUG, name: "Abuja main store" }).onConflictDoNothing();
-  await db
-    .insert(deliveryZone)
-    .values([
-      { slug: "abuja-central", name: "Abuja Central (AMAC)", city: "Abuja", feeKobo: naira(2000), eta: "1–2 working days", podEligible: true, sort: 1 },
-      { slug: "abuja-outer", name: "Abuja Outer (Bwari, Kuje, Gwagwalada, Kubwa)", city: "Abuja", feeKobo: naira(3500), eta: "2–3 working days", podEligible: true, sort: 2 },
-      { slug: "lagos-mainland", name: "Lagos Mainland", city: "Lagos", feeKobo: naira(4000), eta: "3–5 working days", podEligible: true, sort: 3 },
-      { slug: "lagos-island", name: "Lagos Island, Lekki, Ajah", city: "Lagos", feeKobo: naira(4500), eta: "3–5 working days", podEligible: true, sort: 4 },
-      { slug: "port-harcourt", name: "Port Harcourt", city: "Port Harcourt", feeKobo: naira(4500), eta: "3–5 working days", podEligible: true, sort: 5 },
-      { slug: "pickup-abuja", name: "Pick up at our Abuja store", city: "Abuja", kind: "pickup", feeKobo: 0n, eta: "Ready same day when in stock", podEligible: true, sort: 6 },
-      { slug: "other-states", name: "Other states (we'll quote delivery)", city: "Other", kind: "quote", feeKobo: 0n, eta: "Quoted on request", sort: 7 },
-    ])
-    .onConflictDoNothing();
-
-  const levelIds = new Map<string, string>();
-  const classIds = new Map<string, string>();
-  let sort = 0;
-  for (const [i, l] of LEVELS.entries()) {
-    const [row] = await db.insert(level).values({ slug: l.slug, name: l.name, sort: i }).returning();
-    levelIds.set(l.slug, row!.id);
-    for (const c of l.classes) {
-      const [cr] = await db.insert(schoolClass).values({ levelId: row!.id, slug: slugify(c), name: c, sort: sort++ }).returning();
-      classIds.set(c, cr!.id);
-    }
-  }
-  const subjectIds = new Map<string, string>();
-  for (const s of SUBJECTS) subjectIds.set(s, (await db.insert(subject).values({ slug: slugify(s), name: s }).returning())[0]!.id);
-  const curriculumIds = new Map<string, string>();
-  for (const c of CURRICULA) curriculumIds.set(c, (await db.insert(curriculum).values({ slug: slugify(c), name: c }).returning())[0]!.id);
+  const { classIds, subjectIds, curriculumIds } = await seedCatalogueBase(db);
   const publisherIds = new Map<string, string>();
   for (const p of PUBLISHERS) publisherIds.set(p, (await db.insert(publisher).values({ name: p, slug: slugify(p) }).returning())[0]!.id);
 

@@ -1,21 +1,17 @@
 /**
  * Authentication (ADR-002, A-007). Customers and school contacts sign in with a
- * one-time code by email or phone; staff use email + password + TOTP.
+ * one-time code sent by email (D-019: email replaced SMS to save cost); staff use email + password + TOTP.
  * Authorisation (staff roles, organisation membership) is our own — see authz.ts.
  */
 import { getDb, schema } from "@bookdemics/db";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { emailOTP, phoneNumber, twoFactor } from "better-auth/plugins";
+import { emailOTP, twoFactor } from "better-auth/plugins";
+import { codeEmail, sendEmail } from "./email";
 import { env } from "./env";
 
 const demoOtp = () => env().DEMO_OTP;
-
-function deliverOtp(channel: "email" | "sms", to: string, code: string) {
-  // Providers arrive in SL-4 (ADR-011). Until then, codes are logged in non-production only.
-  if (env().APP_ENV !== "production") console.info(`[auth] ${channel} OTP for ${to}: ${code}`);
-}
 
 function createAuth() {
   return betterAuth({
@@ -39,7 +35,7 @@ function createAuth() {
       enabled: true,
       window: 60,
       max: 60,
-      customRules: { "/sign-in/email": { window: 60, max: 10 }, "/email-otp/send-verification-otp": { window: 60, max: 5 }, "/phone-number/send-otp": { window: 60, max: 5 }, "/phone-number/verify": { window: 60, max: 10 } },
+      customRules: { "/sign-in/email": { window: 60, max: 10 }, "/email-otp/send-verification-otp": { window: 60, max: 5 }, "/sign-in/email-otp": { window: 60, max: 10 } },
     },
     plugins: [
       emailOTP({
@@ -47,18 +43,7 @@ function createAuth() {
         allowedAttempts: 5,
         generateOTP: () => demoOtp() ?? undefined,
         async sendVerificationOTP({ email, otp }) {
-          deliverOtp("email", email, otp);
-        },
-      }),
-      phoneNumber({
-        otpLength: 6,
-        allowedAttempts: 5,
-        async sendOTP({ phoneNumber: phone, code }) {
-          deliverOtp("sms", phone, code);
-        },
-        signUpOnVerification: {
-          getTempEmail: (phone) => `${phone.replace(/\D/g, "")}@phone.bookdemics.invalid`,
-          getTempName: () => "Customer",
+          await sendEmail({ to: email, ...codeEmail(otp, "sign-in") });
         },
       }),
       twoFactor({ issuer: "Bookdemics" }),

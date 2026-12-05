@@ -186,11 +186,12 @@ export const sourcingEnquiry = pgTable("sourcing_enquiry", {
 });
 
 /** Phone verification for pay on delivery (BR-POD). Codes stored hashed. */
-export const phoneVerification = pgTable(
-  "phone_verification",
+/** One-time codes confirming a buyer's contact before pay on delivery. `contact` is a lower-cased email (D-019; was a phone number). */
+export const contactVerification = pgTable(
+  "contact_verification",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    phone: text("phone").notNull(),
+    contact: text("contact").notNull(),
     anonymousId: text("anonymous_id").notNull(),
     codeHash: text("code_hash").notNull(),
     attempts: integer("attempts").notNull().default(0),
@@ -198,7 +199,7 @@ export const phoneVerification = pgTable(
     verifiedAt: timestamp("verified_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("phone_verification_lookup_idx").on(t.anonymousId, t.phone)],
+  (t) => [index("contact_verification_lookup_idx").on(t.anonymousId, t.contact)],
 );
 
 /** Per-day counters for human-readable references (ADR-013). */

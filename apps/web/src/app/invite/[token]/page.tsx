@@ -50,13 +50,13 @@ export default async function InvitePage({ params, searchParams }: { params: Pro
       <h1 className="mt-6 text-3xl">{session ? "Continue" : "Sign in to continue"}</h1>
       {session ? (
         <div className="mt-4">
-          <p className="text-ink-500">Signed in as {(session.user as { phoneNumber?: string | null }).phoneNumber ?? session.user.email}.</p>
+          <p className="text-ink-500">Signed in as {session.user.email}.</p>
           <InviteContinue token={token} />
         </div>
       ) : (
         <div className="mt-4">
-          <p className="mb-4 text-ink-500">Use your phone number. If you&apos;re new, this creates your account.</p>
-          <InviteContinue token={token} needsSignIn defaultPhone={state.kind === "valid" ? (inv.phone ?? "") : ""} />
+          <p className="mb-4 text-ink-500">Use your email address. We&apos;ll send you a code; if you&apos;re new, this creates your account.</p>
+          <InviteContinue token={token} needsSignIn defaultEmail={state.kind === "valid" ? (inv.email ?? "") : ""} />
         </div>
       )}
       <PhoneHint />

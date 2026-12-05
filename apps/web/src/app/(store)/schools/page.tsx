@@ -20,7 +20,7 @@ export default function SchoolsPage() {
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link href="/school/register" className="inline-flex min-h-12 items-center rounded-md bg-emerald-700 px-6 font-medium text-white hover:bg-emerald-600">Register your school</Link>
-            <Link href="/sign-in/phone?next=/school" className="inline-flex min-h-12 items-center rounded-md border border-line bg-white px-6 font-medium">Sign in</Link>
+            <Link href="/sign-in/code?next=/school" className="inline-flex min-h-12 items-center rounded-md border border-line bg-white px-6 font-medium">Sign in</Link>
           </div>
         </div>
       </section>

@@ -24,6 +24,8 @@ jobs:
       TEST_DATABASE_URL: postgres://bookdemics:bookdemics@localhost:5432/bookdemics_test
       BETTER_AUTH_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
       DEMO_OTP: "000000"
+      # Automated tests use the synthetic catalogue their fixtures name (D-020).
+      SEED_CATALOGUE: demo
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

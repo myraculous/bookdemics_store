@@ -30,6 +30,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { currentSession } from "@/lib/authz";
+import { isPlaceholderName } from "@/lib/school";
 import { getObject } from "@/lib/storage";
 import { storeUpload } from "@/lib/uploads";
 import { readAnonId, visitorAttribution } from "@/lib/visitor";
@@ -107,7 +108,7 @@ export async function acceptInviteAction(token: string): Promise<string> {
   try {
     const isNewUser = Date.now() - new Date(s.user.createdAt).getTime() < 15 * 60_000;
     const r = await acceptInvitation(getDb(), { token, userId: s.user.id, isNewUser });
-    if (s.user.name === "Customer") {
+    if (isPlaceholderName(s.user.name)) {
       const [inv] = await getDb().select({ name: schema.invitation.contactName }).from(schema.invitation).where(eq(schema.invitation.acceptedByUserId, s.user.id)).limit(1);
       if (inv) await getDb().update(schema.user).set({ name: inv.name }).where(eq(schema.user.id, s.user.id));
     }

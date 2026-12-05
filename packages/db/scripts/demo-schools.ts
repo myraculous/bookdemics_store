@@ -4,6 +4,7 @@ import type { Db } from "../src/client";
 import { membership, organisation, term, user } from "../src/schema";
 
 export const DEMO_AMAKA_PHONE = "+2348030000301";
+export const DEMO_AMAKA_EMAIL = "amaka@greenfield.example.test";
 
 export async function seedDemoSchools(db: Db) {
   await db
@@ -44,7 +45,7 @@ export async function seedDemoSchools(db: Db) {
   });
   await db
     .insert(user)
-    .values({ id: "demo-amaka", name: "Amaka Okafor", email: "2348030000301@phone.bookdemics.invalid", emailVerified: false, phoneNumber: DEMO_AMAKA_PHONE, phoneNumberVerified: true })
+    .values({ id: "demo-amaka", name: "Amaka Okafor", email: DEMO_AMAKA_EMAIL, emailVerified: true, phoneNumber: DEMO_AMAKA_PHONE, phoneNumberVerified: true })
     .onConflictDoNothing();
   await db.insert(membership).values({ organisationId: greenfield!.id, userId: "demo-amaka", roles: ["buyer", "approver", "org_admin"], status: "active", jobTitle: "Bursar" }).onConflictDoNothing();
   return { skipped: false };

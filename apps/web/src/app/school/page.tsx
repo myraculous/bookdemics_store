@@ -5,7 +5,7 @@ import { EmptyState, InlineAlert } from "@bookdemics/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RequestStatus } from "@/components/request-bits";
-import { schoolPage } from "@/lib/school";
+import { isPlaceholderName, schoolPage } from "@/lib/school";
 
 export const metadata: Metadata = { title: "Home" };
 export const dynamic = "force-dynamic";
@@ -32,7 +32,7 @@ export default async function SchoolHome({ searchParams }: { searchParams: Promi
       <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-ink-500">{org.orgName}</p>
-          <h1 className="text-3xl">Welcome, {session.user.name === "Customer" ? "there" : session.user.name.split(" ")[0]}</h1>
+          <h1 className="text-3xl">Welcome, {isPlaceholderName(session.user.name) ? "there" : session.user.name.split(" ")[0]}</h1>
         </div>
         <Link href="/school/requests/new" className="inline-flex min-h-11 items-center rounded-md bg-emerald-700 px-5 font-medium text-white hover:bg-emerald-600">Start a booklist</Link>
       </div>
